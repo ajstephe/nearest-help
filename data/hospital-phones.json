@@ -1,0 +1,1227 @@
+[
+ {
+  "name": "A&E Department",
+  "lat": 51.52298,
+  "lon": 0.03436,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Accident & Emergency",
+  "lat": 51.68496,
+  "lon": -3.93516,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Aintree University Hospital",
+  "lat": 53.46569,
+  "lon": -2.93335,
+  "phone": "0151 525 5980",
+  "source": "https://www.nhs.uk/services/hospital/x/REM21"
+ },
+ {
+  "name": "Airedale General Hospital",
+  "lat": 53.89772,
+  "lon": -1.96435,
+  "phone": "01535 652511",
+  "source": "https://www.nhs.uk/services/hospital/x/RCF22"
+ },
+ {
+  "name": "Ambulance station",
+  "lat": 52.23736,
+  "lon": -4.25668,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Barnet Hospital",
+  "lat": 51.65091,
+  "lon": -0.21456,
+  "phone": "020 8216 4600",
+  "source": "https://www.nhs.uk/services/hospital/x/RAL26"
+ },
+ {
+  "name": "Basildon University Hospital",
+  "lat": 51.55816,
+  "lon": 0.45136,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Basingstoke and North Hampshire Hospital",
+  "lat": 51.28098,
+  "lon": -1.11091,
+  "phone": "01256 473202",
+  "source": "https://www.nhs.uk/services/hospital/x/RN506"
+ },
+ {
+  "name": "Bassetlaw Hospital",
+  "lat": 53.31699,
+  "lon": -1.11036,
+  "phone": "01909 500990",
+  "source": "https://www.nhs.uk/services/hospital/x/RP5BA"
+ },
+ {
+  "name": "Bedford Hospital South Wing",
+  "lat": 52.1284,
+  "lon": -0.47196,
+  "phone": "01234 355122",
+  "source": "https://www.nhs.uk/services/hospital/x/RC110"
+ },
+ {
+  "name": "Blackpool Victoria Hospital",
+  "lat": 53.82096,
+  "lon": -3.01414,
+  "phone": "01253 300000",
+  "source": "https://www.nhs.uk/services/hospital/x/RXL01"
+ },
+ {
+  "name": "Bodmin Hospital",
+  "lat": 50.46762,
+  "lon": -4.74216,
+  "phone": "01208 251300",
+  "source": "https://www.nhs.uk/services/hospital/x/RJ866"
+ },
+ {
+  "name": "Borders General Hospital",
+  "lat": 55.59536,
+  "lon": -2.74388,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Bradford Royal Infirmary",
+  "lat": 53.8067,
+  "lon": -1.79745,
+  "phone": "01274 542200",
+  "source": "https://www.nhs.uk/services/hospital/x/RAE01"
+ },
+ {
+  "name": "Brecon War Memorial Hospital",
+  "lat": 51.94869,
+  "lon": -3.38469,
+  "phone": "01874 711661",
+  "source": "ODS POWYS TEACHING LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Bristol Royal Infirmary",
+  "lat": 51.45883,
+  "lon": -2.5961,
+  "phone": "0117 923 0000",
+  "source": "https://www.nhs.uk/services/hospital/x/RA701"
+ },
+ {
+  "name": "Broomfield Hospital",
+  "lat": 51.77545,
+  "lon": 0.46467,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Burnley General Hospital",
+  "lat": 53.8089,
+  "lon": -2.22841,
+  "phone": "01282 425071",
+  "source": "https://www.nhs.uk/services/hospital/x/RXR10"
+ },
+ {
+  "name": "Calderdale Royal Hospital",
+  "lat": 53.70497,
+  "lon": -1.85736,
+  "phone": "01422 357171",
+  "source": "https://www.nhs.uk/services/hospital/x/RWY02"
+ },
+ {
+  "name": "Cambridge Biomedical Campus",
+  "lat": 52.17369,
+  "lon": 0.13848,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Central Middlesex Hospital",
+  "lat": 51.53148,
+  "lon": -0.26761,
+  "phone": "020 8965 5733",
+  "source": "https://www.nhs.uk/services/hospital/x/R1K02"
+ },
+ {
+  "name": "Charing Cross Hospital",
+  "lat": 51.48692,
+  "lon": -0.21976,
+  "phone": "020 3311 1234",
+  "source": "https://www.nhs.uk/services/hospital/x/RYJ02"
+ },
+ {
+  "name": "Chelsea and Westminster Hospital",
+  "lat": 51.48439,
+  "lon": -0.18144,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Children's A&E",
+  "lat": 53.56501,
+  "lon": -2.87126,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Colchester General Hospital",
+  "lat": 51.909,
+  "lon": 0.89975,
+  "phone": "01206 747474",
+  "source": "https://www.nhs.uk/services/hospital/x/RDEE4"
+ },
+ {
+  "name": "Community Paramedic Service",
+  "lat": 55.30675,
+  "lon": -1.91415,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Conquest Hospital",
+  "lat": 50.88509,
+  "lon": 0.56779,
+  "phone": "0300 131 4500",
+  "source": "https://www.nhs.uk/services/hospital/x/RXC01"
+ },
+ {
+  "name": "Countess of Chester Hospital",
+  "lat": 53.21006,
+  "lon": -2.89912,
+  "phone": "01244 365000",
+  "source": "https://www.nhs.uk/services/hospital/x/RJR05"
+ },
+ {
+  "name": "County Hospital",
+  "lat": 51.69089,
+  "lon": -3.02637,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Croydon University Hospital",
+  "lat": 51.39012,
+  "lon": -0.11006,
+  "phone": "020 8401 3000",
+  "source": "https://www.nhs.uk/services/hospital/x/RJ611"
+ },
+ {
+  "name": "Cumberland Infirmary",
+  "lat": 54.896,
+  "lon": -2.95752,
+  "phone": "01228 523444",
+  "source": "https://www.nhs.uk/services/hospital/x/RNN62"
+ },
+ {
+  "name": "Darent Valley Hospital",
+  "lat": 51.43473,
+  "lon": 0.25709,
+  "phone": "01322 428100",
+  "source": "https://www.nhs.uk/services/hospital/x/RN707"
+ },
+ {
+  "name": "Darlington Memorial Hospital",
+  "lat": 54.53067,
+  "lon": -1.56382,
+  "phone": "01325 380100",
+  "source": "https://www.nhs.uk/services/hospital/x/RXPDA"
+ },
+ {
+  "name": "Derriford Hospital",
+  "lat": 50.41716,
+  "lon": -4.11628,
+  "phone": "01752 202082",
+  "source": "https://www.nhs.uk/services/hospital/x/RK950"
+ },
+ {
+  "name": "Dewsbury & District Hospital",
+  "lat": 53.70229,
+  "lon": -1.65041,
+  "phone": "01924 541000",
+  "source": "https://www.nhs.uk/services/hospital/x/RXF10"
+ },
+ {
+  "name": "Doncaster Royal Infirmary",
+  "lat": 53.53085,
+  "lon": -1.11027,
+  "phone": "01302 366666",
+  "source": "https://www.nhs.uk/services/hospital/x/RP5DR"
+ },
+ {
+  "name": "Ealing Hospital",
+  "lat": 51.50753,
+  "lon": -0.34532,
+  "phone": "020 8967 5000",
+  "source": "https://www.nhs.uk/services/hospital/x/R1K04"
+ },
+ {
+  "name": "East Riding Community Hospital",
+  "lat": 53.85306,
+  "lon": -0.41245,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "East Surrey Hospital",
+  "lat": 51.21889,
+  "lon": -0.16231,
+  "phone": "01737 768511",
+  "source": "https://www.nhs.uk/services/hospital/x/RTP04"
+ },
+ {
+  "name": "Eastbourne District General Hospital",
+  "lat": 50.78622,
+  "lon": 0.27,
+  "phone": "0300 131 4500",
+  "source": "https://www.nhs.uk/services/hospital/x/RXC02"
+ },
+ {
+  "name": "Epsom General Hospital",
+  "lat": 51.32515,
+  "lon": -0.27314,
+  "phone": "01372 735735",
+  "source": "https://www.nhs.uk/services/hospital/x/RVR50"
+ },
+ {
+  "name": "Estuary View Medical Centre",
+  "lat": 51.34164,
+  "lon": 1.01316,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Fairfield Hospital",
+  "lat": 53.60055,
+  "lon": -2.25519,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Friarage Hospital",
+  "lat": 54.34244,
+  "lon": -1.43056,
+  "phone": "01609 779911",
+  "source": "https://www.nhs.uk/services/hospital/x/RTR45"
+ },
+ {
+  "name": "Frimley Park Hospital",
+  "lat": 51.31968,
+  "lon": -0.74201,
+  "phone": "0300 614 5000",
+  "source": "https://www.nhs.uk/services/hospital/x/RDU01"
+ },
+ {
+  "name": "Glan Clwyd Hospital",
+  "lat": 53.2714,
+  "lon": -3.49691,
+  "phone": "01248 384384",
+  "source": "ODS BETSI CADWALADR UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Glangwili General Hospital",
+  "lat": 51.86811,
+  "lon": -4.28455,
+  "phone": "01437 771220",
+  "source": "ODS HYWEL DDA UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Gloucestershire Royal Hospital",
+  "lat": 51.86609,
+  "lon": -2.23249,
+  "phone": "0300 422 2222",
+  "source": "https://www.nhs.uk/services/hospital/x/RTE03"
+ },
+ {
+  "name": "Good Hope Hospital",
+  "lat": 52.56816,
+  "lon": -1.81181,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Goole and District Hospital",
+  "lat": 53.71594,
+  "lon": -0.87425,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Grange University Hospital",
+  "lat": 51.64864,
+  "lon": -2.99752,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Great Western Hospital",
+  "lat": 51.53889,
+  "lon": -1.72678,
+  "phone": "01793 604020",
+  "source": "https://www.nhs.uk/services/hospital/x/RN325"
+ },
+ {
+  "name": "Greet Urgent Care Centre",
+  "lat": 52.4519,
+  "lon": -1.85773,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Harrogate District Hospital",
+  "lat": 53.99383,
+  "lon": -1.5178,
+  "phone": "01423 885959",
+  "source": "https://www.nhs.uk/services/hospital/x/RCD01"
+ },
+ {
+  "name": "Hereford County Hospital",
+  "lat": 52.05682,
+  "lon": -2.70634,
+  "phone": "01432 355444",
+  "source": "https://www.nhs.uk/services/hospital/x/RLQ01"
+ },
+ {
+  "name": "Hexham General Hospital",
+  "lat": 54.96946,
+  "lon": -2.09374,
+  "phone": "0344 811 8111",
+  "source": "https://www.nhs.uk/services/hospital/x/RTFDR"
+ },
+ {
+  "name": "Hillingdon Hospital",
+  "lat": 51.52555,
+  "lon": -0.46146,
+  "phone": "01895 238282",
+  "source": "https://www.nhs.uk/services/hospital/x/RAS01"
+ },
+ {
+  "name": "Homerton University Hospital",
+  "lat": 51.55065,
+  "lon": -0.04551,
+  "phone": "020 8510 5555",
+  "source": "https://www.nhs.uk/services/hospital/x/RQXM1"
+ },
+ {
+  "name": "Hospital (A&E)",
+  "lat": 53.55818,
+  "lon": -2.62932,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Huddersfield Royal Infirmary",
+  "lat": 53.65534,
+  "lon": -1.8151,
+  "phone": "01484 342000",
+  "source": "https://www.nhs.uk/services/hospital/x/RWY01"
+ },
+ {
+  "name": "Hull Royal Infirmary",
+  "lat": 53.74438,
+  "lon": -0.35656,
+  "phone": "01482 875875",
+  "source": "https://www.nhs.uk/services/hospital/x/RWA01"
+ },
+ {
+  "name": "Ipswich Hospital",
+  "lat": 52.05795,
+  "lon": 1.19852,
+  "phone": "01473 712233",
+  "source": "https://www.nhs.uk/services/hospital/x/RDE03"
+ },
+ {
+  "name": "John Radcliffe Hospital",
+  "lat": 51.76412,
+  "lon": -1.21949,
+  "phone": "0300 304 7777",
+  "source": "https://www.nhs.uk/services/hospital/x/RTH08"
+ },
+ {
+  "name": "Kettering General Hospital",
+  "lat": 52.4019,
+  "lon": -0.74144,
+  "phone": "01536 492000",
+  "source": "https://www.nhs.uk/services/hospital/x/RNQ51"
+ },
+ {
+  "name": "King George Hospital",
+  "lat": 51.58025,
+  "lon": 0.11126,
+  "phone": "0330 400 4333",
+  "source": "https://www.nhs.uk/services/hospital/x/RF4DG"
+ },
+ {
+  "name": "King's College Hospital Emergency Department",
+  "lat": 51.46876,
+  "lon": -0.0928,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Kings Mill Hospital",
+  "lat": 53.13577,
+  "lon": -1.23447,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Kingston Hospital",
+  "lat": 51.41496,
+  "lon": -0.28263,
+  "phone": "020 8546 7711",
+  "source": "https://www.nhs.uk/services/hospital/x/RAX01"
+ },
+ {
+  "name": "Leeds General Infirmary",
+  "lat": 53.80236,
+  "lon": -1.55285,
+  "phone": "0113 243 2799",
+  "source": "https://www.nhs.uk/services/hospital/x/RR801"
+ },
+ {
+  "name": "Leicester Royal Infirmary",
+  "lat": 52.62662,
+  "lon": -1.13549,
+  "phone": "0300 303 1573",
+  "source": "https://www.nhs.uk/services/hospital/x/RWEAA"
+ },
+ {
+  "name": "Leighton Hospital",
+  "lat": 53.11887,
+  "lon": -2.47617,
+  "phone": "01270 255141",
+  "source": "https://www.nhs.uk/services/hospital/x/RBT20"
+ },
+ {
+  "name": "Lincoln County Hospital",
+  "lat": 53.23349,
+  "lon": -0.51839,
+  "phone": "01522 512512",
+  "source": "https://www.nhs.uk/services/hospital/x/RWDDA"
+ },
+ {
+  "name": "Liskeard Community Hospital",
+  "lat": 50.46175,
+  "lon": -4.45085,
+  "phone": "01579 373500",
+  "source": "https://www.nhs.uk/services/hospital/x/RJ8A3"
+ },
+ {
+  "name": "Lister Hospital",
+  "lat": 51.92474,
+  "lon": -0.21396,
+  "phone": "01438 314333",
+  "source": "https://www.nhs.uk/services/hospital/x/RWH01"
+ },
+ {
+  "name": "Luton and Dunstable Hospital",
+  "lat": 51.89541,
+  "lon": -0.47529,
+  "phone": "01582 491166",
+  "source": "https://www.nhs.uk/services/hospital/x/RC971"
+ },
+ {
+  "name": "Maidstone Hospital",
+  "lat": 51.2747,
+  "lon": 0.4857,
+  "phone": "01622 729000",
+  "source": "https://www.nhs.uk/services/hospital/x/RWF03"
+ },
+ {
+  "name": "Manchester University Hospitals (central site)",
+  "lat": 53.4616,
+  "lon": -2.22524,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Medway Maritime Hospital",
+  "lat": 51.37962,
+  "lon": 0.54163,
+  "phone": "01634 830000",
+  "source": "https://www.nhs.uk/services/hospital/x/RPA02"
+ },
+ {
+  "name": "Midland Metropolitan University Hospital",
+  "lat": 52.49118,
+  "lon": -1.94956,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Milton Keynes University  Hospital",
+  "lat": 52.02625,
+  "lon": -0.7367,
+  "phone": "01908 660033",
+  "source": "https://www.nhs.uk/services/hospital/x/RD816"
+ },
+ {
+  "name": "Musgrove Park Hospital",
+  "lat": 51.01148,
+  "lon": -3.12103,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Neath Port Talbot Hospital",
+  "lat": 51.5987,
+  "lon": -3.80135,
+  "phone": "01639 683670",
+  "source": "ODS SWANSEA BAY UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Nevill Hall Hospital",
+  "lat": 51.82395,
+  "lon": -3.03399,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "New Cross Hospital",
+  "lat": 52.5998,
+  "lon": -2.09526,
+  "phone": "01902 307999",
+  "source": "https://www.nhs.uk/services/hospital/x/RL403"
+ },
+ {
+  "name": "Norfolk and Norwich University Hospital:Emergency Department",
+  "lat": 52.61733,
+  "lon": 1.22097,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "North Devon District Hospital",
+  "lat": 51.09172,
+  "lon": -4.05065,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "North Manchester General Hospital",
+  "lat": 53.51772,
+  "lon": -2.22871,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "North Middlesex University Hospital",
+  "lat": 51.61328,
+  "lon": -0.07356,
+  "phone": "020 8887 2000",
+  "source": "https://www.nhs.uk/services/hospital/x/RAL27"
+ },
+ {
+  "name": "Northampton General Hospital",
+  "lat": 52.23606,
+  "lon": -0.88382,
+  "phone": "01604 634700",
+  "source": "https://www.nhs.uk/services/hospital/x/RNS01"
+ },
+ {
+  "name": "Northumbria Specialist Emergency Care Hospital",
+  "lat": 55.07484,
+  "lon": -1.56888,
+  "phone": "0344 811 8111",
+  "source": "https://www.nhs.uk/services/hospital/x/RTF86"
+ },
+ {
+  "name": "Northwick Park Hospital",
+  "lat": 51.57533,
+  "lon": -0.32153,
+  "phone": "020 8864 3232",
+  "source": "https://www.nhs.uk/services/hospital/x/R1K01"
+ },
+ {
+  "name": "Peterborough City Hospital",
+  "lat": 52.58445,
+  "lon": -0.27857,
+  "phone": "01733 678000",
+  "source": "https://www.nhs.uk/services/hospital/x/RGN80"
+ },
+ {
+  "name": "Pilgrim Hospital",
+  "lat": 52.99159,
+  "lon": -0.01001,
+  "phone": "01205 364801",
+  "source": "https://www.nhs.uk/services/hospital/x/RWDLA"
+ },
+ {
+  "name": "Pinderfields Hospital",
+  "lat": 53.69373,
+  "lon": -1.48832,
+  "phone": "01924 541000",
+  "source": "https://www.nhs.uk/services/hospital/x/RXF05"
+ },
+ {
+  "name": "Pontefract Hospital",
+  "lat": 53.69006,
+  "lon": -1.30786,
+  "phone": "01924 541000",
+  "source": "https://www.nhs.uk/services/hospital/x/RXF03"
+ },
+ {
+  "name": "Poole General Hospital",
+  "lat": 50.72139,
+  "lon": -1.97382,
+  "phone": "01202 665511",
+  "source": "https://www.nhs.uk/services/hospital/x/R0D01"
+ },
+ {
+  "name": "Prince Philip Hospital",
+  "lat": 51.69197,
+  "lon": -4.13546,
+  "phone": "01437 771220",
+  "source": "ODS HYWEL DDA UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Princess Alexandra Hospital",
+  "lat": 51.77153,
+  "lon": 0.08584,
+  "phone": "01279 444455",
+  "source": "https://www.nhs.uk/services/hospital/x/RQWG0"
+ },
+ {
+  "name": "Princess of Wales Hospital",
+  "lat": 51.5181,
+  "lon": -3.57097,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Princess Royal Hospital",
+  "lat": 52.71242,
+  "lon": -2.51286,
+  "phone": "01952 641222",
+  "source": "https://www.nhs.uk/services/hospital/x/RXWAT"
+ },
+ {
+  "name": "Princess Royal University Hospital",
+  "lat": 51.3662,
+  "lon": 0.05806,
+  "phone": "01689 863000",
+  "source": "https://www.nhs.uk/services/hospital/x/RJZ30"
+ },
+ {
+  "name": "Queen Alexandra Hospital",
+  "lat": 50.85019,
+  "lon": -1.07004,
+  "phone": "023 9228 6000",
+  "source": "https://www.nhs.uk/services/hospital/x/RHU03"
+ },
+ {
+  "name": "Queen Elizabeth Hospital",
+  "lat": 51.47785,
+  "lon": 0.05026,
+  "phone": "020 8836 6000",
+  "source": "https://www.nhs.uk/services/hospital/x/RJ231"
+ },
+ {
+  "name": "Queen Elizabeth Hospital",
+  "lat": 54.93883,
+  "lon": -1.58033,
+  "phone": "0191 482 0000",
+  "source": "https://www.nhs.uk/services/hospital/x/RR7EN"
+ },
+ {
+  "name": "Queen Elizabeth II Hospital",
+  "lat": 51.78298,
+  "lon": -0.18852,
+  "phone": "01438 314333",
+  "source": "https://www.nhs.uk/services/hospital/x/RWH20"
+ },
+ {
+  "name": "Queens Hospital",
+  "lat": 51.56872,
+  "lon": 0.18102,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Queens Medical Centre",
+  "lat": 52.94358,
+  "lon": -1.18503,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "RAF Lakenheath Medical Hospital",
+  "lat": 52.39357,
+  "lon": 0.54496,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Rotherham General Hospital",
+  "lat": 53.41382,
+  "lon": -1.34401,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Royal Berkshire Hospital",
+  "lat": 51.44919,
+  "lon": -0.95801,
+  "phone": "0118 322 5111",
+  "source": "https://www.nhs.uk/services/hospital/x/RHW01"
+ },
+ {
+  "name": "Royal Bournemouth Hospital",
+  "lat": 50.7475,
+  "lon": -1.82278,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Royal Derby Hospital",
+  "lat": 52.91096,
+  "lon": -1.51303,
+  "phone": "01332 340131",
+  "source": "https://www.nhs.uk/services/hospital/x/RTGFG"
+ },
+ {
+  "name": "Royal Devon & Exeter Hospital (Wonford)",
+  "lat": 50.71743,
+  "lon": -3.50596,
+  "phone": "01392 411611",
+  "source": "https://www.nhs.uk/services/hospital/x/RH801"
+ },
+ {
+  "name": "Royal Free Hospital",
+  "lat": 51.55302,
+  "lon": -0.16546,
+  "phone": "020 7794 0500",
+  "source": "https://www.nhs.uk/services/hospital/x/RAL01"
+ },
+ {
+  "name": "Royal Glamorgan Hospital",
+  "lat": 51.5483,
+  "lon": -3.39229,
+  "phone": "01443 486222",
+  "source": "ODS CWM TAF MORGANNWG UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Royal Gwent Hospital",
+  "lat": 51.58019,
+  "lon": -2.99792,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Royal Hampshire County Hospital",
+  "lat": 51.06117,
+  "lon": -1.32948,
+  "phone": "01962 863535",
+  "source": "https://www.nhs.uk/services/hospital/x/RN541"
+ },
+ {
+  "name": "Royal Lancaster Infirmary",
+  "lat": 54.04263,
+  "lon": -2.8005,
+  "phone": "01524 65944",
+  "source": "https://www.nhs.uk/services/hospital/x/RTX02"
+ },
+ {
+  "name": "Royal Liverpool University Hospital",
+  "lat": 53.40925,
+  "lon": -2.96295,
+  "phone": "0151 706 2000",
+  "source": "https://www.nhs.uk/services/hospital/x/REMRQ"
+ },
+ {
+  "name": "Royal London Hospital",
+  "lat": 51.51745,
+  "lon": -0.05992,
+  "phone": "020 7377 7000",
+  "source": "https://www.nhs.uk/services/hospital/x/R1H12"
+ },
+ {
+  "name": "Royal Preston Hospital",
+  "lat": 53.78996,
+  "lon": -2.70658,
+  "phone": "01772 716565",
+  "source": "https://www.nhs.uk/services/hospital/x/RXN02"
+ },
+ {
+  "name": "Royal Shrewsbury Hospital",
+  "lat": 52.70899,
+  "lon": -2.79374,
+  "phone": "01743 261000",
+  "source": "https://www.nhs.uk/services/hospital/x/RXWAS"
+ },
+ {
+  "name": "Royal Stoke University Hospital",
+  "lat": 53.00313,
+  "lon": -2.21353,
+  "phone": "01782 715444",
+  "source": "https://www.nhs.uk/services/hospital/x/RJE01"
+ },
+ {
+  "name": "Royal Surrey County Hospital",
+  "lat": 51.24117,
+  "lon": -0.60886,
+  "phone": "01483 571122",
+  "source": "https://www.nhs.uk/services/hospital/x/RA201"
+ },
+ {
+  "name": "Royal Sussex County Hospital",
+  "lat": 50.81924,
+  "lon": -0.11887,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Royal United Hospital",
+  "lat": 51.39183,
+  "lon": -2.39156,
+  "phone": "01225 428331",
+  "source": "https://www.nhs.uk/services/hospital/x/RD130"
+ },
+ {
+  "name": "Royal Victoria Infirmary",
+  "lat": 54.97955,
+  "lon": -1.62029,
+  "phone": "0191 233 6161",
+  "source": "https://www.nhs.uk/services/hospital/x/RTD02"
+ },
+ {
+  "name": "Russells Hall Hospital",
+  "lat": 52.50268,
+  "lon": -2.1185,
+  "phone": "01384 456111",
+  "source": "https://www.nhs.uk/services/hospital/x/RNA01"
+ },
+ {
+  "name": "Salisbury District Hospital",
+  "lat": 51.04522,
+  "lon": -1.7879,
+  "phone": "01722 336262",
+  "source": "https://www.nhs.uk/services/hospital/x/RNZ02"
+ },
+ {
+  "name": "Scarborough Hospital",
+  "lat": 54.28218,
+  "lon": -0.43604,
+  "phone": "01723 368111",
+  "source": "https://www.nhs.uk/services/hospital/x/RCBCA"
+ },
+ {
+  "name": "Scunthorpe General Hospital",
+  "lat": 53.587,
+  "lon": -0.66719,
+  "phone": "01724 282282",
+  "source": "https://www.nhs.uk/services/hospital/x/RJL32"
+ },
+ {
+  "name": "Sheffield Children's Hospital A&E",
+  "lat": 53.38095,
+  "lon": -1.49113,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Solihull Hospital",
+  "lat": 52.41736,
+  "lon": -1.77473,
+  "phone": "0121 424 2000",
+  "source": "https://www.nhs.uk/services/hospital/x/RRK99"
+ },
+ {
+  "name": "South Tyneside District Hospital",
+  "lat": 54.97156,
+  "lon": -1.42901,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Southampton General Hospital",
+  "lat": 50.93252,
+  "lon": -1.43541,
+  "phone": "023 8077 7222",
+  "source": "https://www.nhs.uk/services/hospital/x/RHM01"
+ },
+ {
+  "name": "Southend University Hospital",
+  "lat": 51.55425,
+  "lon": 0.68814,
+  "phone": "0300 443 0002",
+  "source": "https://www.nhs.uk/services/hospital/x/RAJ01"
+ },
+ {
+  "name": "Southmead Hospital",
+  "lat": 51.49667,
+  "lon": -2.59147,
+  "phone": "0117 950 5050",
+  "source": "https://www.nhs.uk/services/hospital/x/RVJ01"
+ },
+ {
+  "name": "Southport and Formby District General Hospital",
+  "lat": 53.63358,
+  "lon": -2.97857,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "St George's Hospital",
+  "lat": 51.42644,
+  "lon": -0.17521,
+  "phone": "020 8672 1255",
+  "source": "https://www.nhs.uk/services/hospital/x/RJ701"
+ },
+ {
+  "name": "St James's Hospital A&E",
+  "lat": 53.8064,
+  "lon": -1.52133,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "St Mary's Hospital",
+  "lat": 51.51748,
+  "lon": -0.17428,
+  "phone": "020 3312 6666",
+  "source": "https://www.nhs.uk/services/hospital/x/RYJ01"
+ },
+ {
+  "name": "St Mary's Hospital",
+  "lat": 50.71122,
+  "lon": -1.30031,
+  "phone": "01983 822099",
+  "source": "https://www.nhs.uk/services/hospital/x/R1F01"
+ },
+ {
+  "name": "St Mary’s NHS Treatment Centre",
+  "lat": 50.79928,
+  "lon": -1.06194,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "St Peter's Hospital",
+  "lat": 51.37711,
+  "lon": -0.52692,
+  "phone": "01932 872000",
+  "source": "https://www.nhs.uk/services/hospital/x/RTK01"
+ },
+ {
+  "name": "St Thomas' Hospital",
+  "lat": 51.4991,
+  "lon": -0.11873,
+  "phone": "020 7188 7188",
+  "source": "https://www.nhs.uk/services/hospital/x/RJ122"
+ },
+ {
+  "name": "St. Helier Hospital",
+  "lat": 51.38038,
+  "lon": -0.18458,
+  "phone": "020 8296 2000",
+  "source": "https://www.nhs.uk/services/hospital/x/RVR05"
+ },
+ {
+  "name": "Stoke Mandeville Hospital",
+  "lat": 51.79829,
+  "lon": -0.80192,
+  "phone": "01296 315000",
+  "source": "https://www.nhs.uk/services/hospital/x/RXQ02"
+ },
+ {
+  "name": "Sunderland Primary care Trust",
+  "lat": 54.92662,
+  "lon": -1.44686,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "The Horton General Hospital",
+  "lat": 52.05401,
+  "lon": -1.33584,
+  "phone": "0300 304 7777",
+  "source": "https://www.nhs.uk/services/hospital/x/RTH05"
+ },
+ {
+  "name": "The James Cook University Hospital",
+  "lat": 54.55205,
+  "lon": -1.21333,
+  "phone": "01642 850850",
+  "source": "https://www.nhs.uk/services/hospital/x/RTRAT"
+ },
+ {
+  "name": "The Royal Oldham Hospital",
+  "lat": 53.55225,
+  "lon": -2.12389,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Torbay Hospital",
+  "lat": 50.48179,
+  "lon": -3.55404,
+  "phone": "01803 614567",
+  "source": "https://www.nhs.uk/services/hospital/x/RA901"
+ },
+ {
+  "name": "Tunbridge Wells Hospital at Pembury",
+  "lat": 51.14914,
+  "lon": 0.30834,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "University College Hospital",
+  "lat": 51.52487,
+  "lon": -0.13644,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "University Hospital Coventry & Warwickshire",
+  "lat": 52.42177,
+  "lon": -1.43707,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "University Hospital Lewisham",
+  "lat": 51.45378,
+  "lon": -0.01792,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "University Hospital of North Durham",
+  "lat": 54.78872,
+  "lon": -1.59288,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Urgent Care Cambridge",
+  "lat": 52.21839,
+  "lon": 0.13679,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Walsall Manor Hospital",
+  "lat": 52.58305,
+  "lon": -1.99846,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Warrington Hospital",
+  "lat": 53.39375,
+  "lon": -2.60881,
+  "phone": "01925 635911",
+  "source": "https://www.nhs.uk/services/hospital/x/RWWWH"
+ },
+ {
+  "name": "Warwick Hospital",
+  "lat": 52.28997,
+  "lon": -1.58321,
+  "phone": "01926 495321",
+  "source": "https://www.nhs.uk/services/hospital/x/RJC02"
+ },
+ {
+  "name": "Watford General Hospital",
+  "lat": 51.64902,
+  "lon": -0.40423,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Weston General Hospital",
+  "lat": 51.32243,
+  "lon": -2.97256,
+  "phone": "01934 636363",
+  "source": "https://www.nhs.uk/services/hospital/x/RA7C2"
+ },
+ {
+  "name": "Wexham Park Hospital",
+  "lat": 51.53225,
+  "lon": -0.57401,
+  "phone": "0300 614 5000",
+  "source": "https://www.nhs.uk/services/hospital/x/RDU50"
+ },
+ {
+  "name": "Whipps Cross University Hospital",
+  "lat": 51.57752,
+  "lon": 0.00204,
+  "phone": "020 8539 5522",
+  "source": "https://www.nhs.uk/services/hospital/x/R1HKH"
+ },
+ {
+  "name": "WIlliam Harvey Hospital",
+  "lat": 51.14157,
+  "lon": 0.91648,
+  "phone": "01233 633331",
+  "source": "https://www.nhs.uk/services/hospital/x/RVV01"
+ },
+ {
+  "name": "Withybush Hospital",
+  "lat": 51.81312,
+  "lon": -4.96469,
+  "phone": "01437 771220",
+  "source": "ODS HYWEL DDA UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Worthing Hospital",
+  "lat": 50.8165,
+  "lon": -0.36412,
+  "phone": "01903 205111",
+  "source": "https://www.nhs.uk/services/hospital/x/RYR18"
+ },
+ {
+  "name": "Wrexham Maelor Hospital",
+  "lat": 53.04733,
+  "lon": -3.00899,
+  "phone": "01248 384384",
+  "source": "ODS BETSI CADWALADR UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Wythenshawe Hospital",
+  "lat": 53.38854,
+  "lon": -2.29237,
+  "phone": "0161 998 7070",
+  "source": "https://www.nhs.uk/services/hospital/x/R0A07"
+ },
+ {
+  "name": "Yeovil Hospital",
+  "lat": 50.94524,
+  "lon": -2.63411,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "York District Hospital",
+  "lat": 53.97032,
+  "lon": -1.08404,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Ysbyty Bronglais",
+  "lat": 52.41638,
+  "lon": -4.07179,
+  "phone": null,
+  "source": null
+ },
+ {
+  "name": "Ysbyty Gwynedd",
+  "lat": 53.20876,
+  "lon": -4.16075,
+  "phone": "01248 384384",
+  "source": "ODS BETSI CADWALADR UNIVERSITY LOCAL HEALTH BOARD"
+ },
+ {
+  "name": "Ysbyty Ystrad Fawr",
+  "lat": 51.63449,
+  "lon": -3.23456,
+  "phone": null,
+  "source": null
+ }
+]

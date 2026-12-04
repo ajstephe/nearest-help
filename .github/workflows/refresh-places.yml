@@ -1,4 +1,5 @@
-# Rebuilds data/places.json (UK A&Es + police stations from OpenStreetMap)
+# Rebuilds data/places.json (UK A&Es + police stations from OpenStreetMap,
+# with hospital switchboard numbers; see scripts/enrich-places.mjs)
 # weekly, on demand, and whenever the build script changes.
 name: Refresh places data
 
@@ -9,6 +10,9 @@ on:
   push:
     paths:
       - scripts/build-places.mjs
+      - scripts/enrich-places.mjs
+      - scripts/nhs-phones.mjs
+      - data/phone-overrides.json
       - geo.js
       - .github/workflows/refresh-places.yml
 
@@ -22,7 +26,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,11 +41,11 @@ jobs:
           exit 1
       - name: Commit if changed
         run: |
-          if git diff --quiet -- data/places.json && git ls-files --error-unmatch data/places.json >/dev/null 2>&1; then
+          if git diff --quiet -- data/places.json data/hospital-phones.json && git ls-files --error-unmatch data/places.json data/hospital-phones.json >/dev/null 2>&1; then
             echo "No changes"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/places.json
+          git add data/places.json data/hospital-phones.json
           git commit -m "Refresh UK A&E and police station data"
           git push

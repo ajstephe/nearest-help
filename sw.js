@@ -1,6 +1,6 @@
 // Caches the app shell so it opens without signal. Live A&E/police lookups
 // still need a connection; the bundled trauma centre list works offline.
-const CACHE = "nearest-help-v9";
+const CACHE = "nearest-help-v10";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./app.js", "./geo.js",
   "./data/trauma-centres.js", "./data/places.json", "./data/extra-ae.js", "./manifest.webmanifest", "./icon.svg", "./favicon.ico",
