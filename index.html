@@ -33,7 +33,11 @@
         </div>
       </form>
       <label class="toggle"><input type="checkbox" id="child-mode"> Patient is a child (show children's trauma centres)</label>
-      <p class="loc">Showing results for: <span id="location-label">—</span></p>
+      <div class="loc-row">
+        <p class="loc">Showing results for: <span id="location-label">—</span></p>
+        <button id="refresh-data" class="btn ghost small" type="button" title="Download the latest A&amp;E and police list">↻ Refresh data</button>
+      </div>
+      <p class="loc data-note">A&amp;E and police list:<span id="data-date"> loading…</span></p>
     </section>
 
     <p id="status" class="status" role="status" aria-live="polite" hidden></p>
@@ -48,7 +52,7 @@
     <p>Trauma centre list bundled with the app. A&amp;E and police data from
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, which can be incomplete.
       Postcode lookup by <a href="https://postcodes.io" target="_blank" rel="noopener">postcodes.io</a>.
-      Distances are straight-line, not driving distance.<span id="data-date"></span></p>
+      Distances are straight-line, not driving distance.</p>
   </footer>
 
   <script src="vendor/leaflet/leaflet.js"></script>

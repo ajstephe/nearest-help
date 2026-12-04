@@ -14,6 +14,8 @@ A mobile-friendly web app (PWA) that shows the closest **major trauma centre**, 
 | Police stations | Same snapshot | "Active" = tagged `amenity=police`. Data centres, training/forensic/custody sites, "former" stations and "no public desk" sites are filtered out. |
 | Live fallback | `/api/nearby` (Vercel function), then direct Overpass | Only used if the snapshot can't load. Public Overpass servers are often slow or down. |
 
+The app shows when the list was last updated, and **↻ Refresh data** re-downloads the latest snapshot (bypassing the phone's cache) and re-runs the current search. To pull brand-new data from OpenStreetMap right away, run the *Refresh places data* workflow from GitHub → Actions → Run workflow.
+
 Searches run in the browser against the snapshot, so they're instant and work offline once the app has been opened. Distances are straight-line, not driving distance.
 
 ## Run locally
