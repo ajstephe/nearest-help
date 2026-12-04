@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b91c1c">
+  <meta name="description" content="Find your nearest major trauma centre, A&E department and police station in the UK.">
+  <title>Nearest Help</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="emergency" href="tel:999">
+    <strong>Emergency? Call 999</strong>
+    <span>Ambulance crews decide which hospital to take you to. This app is for information only.</span>
+  </a>
+
+  <header>
+    <h1>Nearest Help</h1>
+    <p>Closest major trauma centre, A&amp;E and police station (UK).</p>
+  </header>
+
+  <main>
+    <section class="controls card">
+      <button id="locate" class="btn big" type="button">📍 Use my location</button>
+      <form id="postcode-form" class="postcode">
+        <label for="postcode">or enter a postcode</label>
+        <div class="row">
+          <input id="postcode" name="postcode" autocomplete="postal-code" placeholder="e.g. SW1A 1AA" autocapitalize="characters">
+          <button class="btn" type="submit">Search</button>
+        </div>
+      </form>
+      <label class="toggle"><input type="checkbox" id="child-mode"> Patient is a child (show children's trauma centres)</label>
+      <p class="loc">Showing results for: <span id="location-label">—</span></p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+    <div id="map" aria-label="Map of results"></div>
+
+    <div id="results" hidden></div>
+  </main>
+
+  <footer>
+    <p>NHS 111 for urgent but non-emergency medical help. 101 for non-emergency police.</p>
+    <p>Trauma centre list bundled with the app. A&amp;E and police data from
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, which can be incomplete.
+      Postcode lookup by <a href="https://postcodes.io" target="_blank" rel="noopener">postcodes.io</a>.
+      Distances are straight-line, not driving distance.</p>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

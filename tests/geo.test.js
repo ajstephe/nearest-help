@@ -1,0 +1,63 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  haversineKm, nearest, parseOverpass, buildOverpassQuery, looksLikePostcode, formatDistance,
+} from "../geo.js";
+import { TRAUMA_CENTRES } from "../data/trauma-centres.js";
+
+test("haversine: London to Manchester is ~262 km", () => {
+  const d = haversineKm({ lat: 51.5074, lon: -0.1278 }, { lat: 53.4808, lon: -2.2426 });
+  assert.ok(d > 255 && d < 270, `got ${d}`);
+});
+
+test("nearest trauma centre to central Leeds is Leeds General Infirmary", () => {
+  const [first] = nearest({ lat: 53.7997, lon: -1.5492 }, TRAUMA_CENTRES, 1);
+  assert.equal(first.name, "Leeds General Infirmary");
+});
+
+test("nearest trauma centre to Glasgow city centre is QEUH", () => {
+  const [first] = nearest({ lat: 55.8609, lon: -4.2514 }, TRAUMA_CENTRES, 1);
+  assert.equal(first.name, "Queen Elizabeth University Hospital");
+});
+
+test("trauma centre coordinates all fall inside the UK", () => {
+  for (const c of TRAUMA_CENTRES) {
+    assert.ok(c.lat > 49.8 && c.lat < 60.9 && c.lon > -8.7 && c.lon < 1.8, c.name);
+    assert.ok(["adult", "children", "both"].includes(c.type), c.name);
+  }
+});
+
+test("parseOverpass splits hospitals and police, handles ways and dedupes", () => {
+  const json = {
+    elements: [
+      { type: "node", id: 1, lat: 51.5, lon: -0.1, tags: { amenity: "police", name: "Charing Cross Police Station", phone: "101" } },
+      { type: "way", id: 2, center: { lat: 51.49, lon: -0.11 }, tags: { amenity: "hospital", emergency: "yes", name: "St Thomas' Hospital" } },
+      { type: "way", id: 2, center: { lat: 51.49, lon: -0.11 }, tags: { healthcare: "hospital", emergency: "yes", name: "St Thomas' Hospital" } },
+      { type: "node", id: 3, tags: { amenity: "police" } }, // no coords: skipped
+      { type: "node", id: 4, lat: 51.4, lon: -0.2, tags: { amenity: "police" } }, // unnamed
+    ],
+  };
+  const { hospitals, police } = parseOverpass(json);
+  assert.equal(hospitals.length, 1);
+  assert.equal(hospitals[0].name, "St Thomas' Hospital");
+  assert.equal(police.length, 2);
+  assert.equal(police[1].name, "Police station");
+  assert.equal(police[0].phone, "101");
+});
+
+test("overpass query includes radius and both categories", () => {
+  const q = buildOverpassQuery({ lat: 51.5, lon: -0.1 }, 15000);
+  assert.match(q, /around:15000,51.5,-0.1/);
+  assert.match(q, /"amenity"="police"/);
+  assert.match(q, /"emergency"="yes"/);
+});
+
+test("postcode validation", () => {
+  for (const ok of ["SW1A 1AA", "m1 1ae", "LS11AZ", "EH1 1YZ", "BT1 5GS"]) assert.ok(looksLikePostcode(ok), ok);
+  for (const bad of ["", "London", "SW1A", "12345"]) assert.ok(!looksLikePostcode(bad), bad);
+});
+
+test("formatDistance uses miles", () => {
+  assert.equal(formatDistance(1.609344), "1.0 mi");
+  assert.equal(formatDistance(0.05), "< 0.1 mi");
+});
