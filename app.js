@@ -8,6 +8,7 @@ import {
   appleMapsUrl,
   looksLikePostcode,
 } from "./geo.js";
+import { getMap } from "./map.js";
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -21,24 +22,10 @@ const $ = (sel) => document.querySelector(sel);
 const statusEl = $("#status");
 const resultsEl = $("#results");
 
-let map;
-let markersLayer;
-
 function setStatus(msg, isError = false) {
   statusEl.textContent = msg;
   statusEl.classList.toggle("error", isError);
   statusEl.hidden = !msg;
-}
-
-function initMap() {
-  if (map || !window.L) return;
-  map = L.map("map", { zoomControl: true });
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
-  markersLayer = L.layerGroup().addTo(map);
-  map.setView([54.5, -3], 5);
 }
 
 async function fetchOverpass(origin, radiusM) {
@@ -108,30 +95,29 @@ function section(id, title, icon, items, emptyMsg) {
 
 const TYPE_LABEL = { adult: "Adults", children: "Children", both: "Adults & children" };
 
-function render(origin, { trauma, hospitals, police }) {
+async function render(origin, { trauma, hospitals, police }) {
   resultsEl.innerHTML =
     section("trauma", "Major trauma centre", "🏥", trauma, "No major trauma centre found.") +
     section("ae", "A&amp;E department", "🚑", hospitals, "No A&amp;E found nearby in map data.") +
     section("police", "Police station", "🚓", police, "No police station found nearby in map data.");
   resultsEl.hidden = false;
 
-  initMap();
+  const map = await getMap($("#map"));
   if (!map) return;
-  markersLayer.clearLayers();
+  map.clear();
   const pts = [[origin.lat, origin.lon]];
-  L.circleMarker([origin.lat, origin.lon], { radius: 8, color: "#1d4ed8", fillOpacity: 0.9 })
-    .bindPopup("You are here")
-    .addTo(markersLayer);
+  map.addMarker({ lat: origin.lat, lon: origin.lon, color: "#1d4ed8", label: "You are here", popupHtml: "You are here" });
   const add = (p, color) => {
     pts.push([p.lat, p.lon]);
-    L.circleMarker([p.lat, p.lon], { radius: 8, color, fillOpacity: 0.8 })
-      .bindPopup(`<strong>${escapeHtml(p.name)}</strong><br>${formatDistance(p.distanceKm)}`)
-      .addTo(markersLayer);
+    map.addMarker({
+      lat: p.lat, lon: p.lon, color, label: p.name,
+      popupHtml: `<strong>${escapeHtml(p.name)}</strong><br>${formatDistance(p.distanceKm)}`,
+    });
   };
   if (trauma[0]) add(trauma[0], "#b91c1c");
   if (hospitals[0]) add(hospitals[0], "#ea580c");
   if (police[0]) add(police[0], "#1e3a8a");
-  map.fitBounds(pts, { padding: [30, 30], maxZoom: 14 });
+  map.fit(pts);
 }
 
 let last = null;
@@ -146,10 +132,10 @@ async function run(origin, label) {
   const trauma = nearest(origin, centres, 2);
 
   // Show trauma centres immediately; they're bundled and need no network.
-  render(origin, { trauma, hospitals: [], police: [] });
+  await render(origin, { trauma, hospitals: [], police: [] });
   try {
     const { hospitals, police } = await findNearby(origin);
-    render(origin, { trauma, hospitals, police });
+    await render(origin, { trauma, hospitals, police });
     setStatus("");
   } catch (e) {
     console.error(e);
@@ -199,6 +185,9 @@ async function usePostcode(e) {
   }
 }
 
+window.addEventListener("mapproviderchange", () => {
+  if (last) run(last.origin, last.label);
+});
 $("#locate").addEventListener("click", useMyLocation);
 $("#postcode-form").addEventListener("submit", usePostcode);
 $("#child-mode").addEventListener("change", () => {

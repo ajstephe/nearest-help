@@ -36,9 +36,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build site folder
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
         run: |
+          node scripts/build-config.mjs
           mkdir _site
-          cp -r index.html app.js geo.js styles.css sw.js manifest.webmanifest icon.svg data vendor _site/
+          cp -r index.html config.js app.js geo.js map.js styles.css sw.js manifest.webmanifest icon.svg data vendor _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
