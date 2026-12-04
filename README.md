@@ -22,7 +22,14 @@ npm start      # serves on http://localhost:8080
 npm test       # unit tests (Node 18+)
 ```
 
-There's no build step. It's static files, so any static host works (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
+There's no build step. It's static files, so any static host works.
+
+## Hosting
+
+- **Vercel:** import the GitHub repo at vercel.com/new (framework preset: *Other*, no build command, output directory `.`). Every push to `main` deploys to production and every other branch gets a preview URL. `vercel.json` sets the headers.
+- **GitHub Pages:** `.github/workflows/pages.yml` runs the tests and publishes on every push to `main`. Enable it once under Settings → Pages → Source: *GitHub Actions*. Pages on a private repo needs a paid GitHub plan.
+
+Both serve over HTTPS, which the browser needs before it will share your location.
 
 ## Ideas for next steps
 
