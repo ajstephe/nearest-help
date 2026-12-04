@@ -45,13 +45,19 @@ export default async function handler(req, res) {
         body,
         signal: AbortSignal.any([controllers[i].signal, AbortSignal.timeout(25000)]),
       });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const json = await r.json();
+      const text = await r.text();
+      if (!r.ok) throw new Error(`HTTP ${r.status}: ${text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 160)}`);
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        throw new Error("Non-JSON reply: " + text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200));
+      }
       if (json.remark && /error|timed out/i.test(json.remark)) throw new Error(json.remark);
       attempts.push({ host, ok: true, ms: Date.now() - started });
       return { host, data: cleanResults(parseOverpass(json)) };
     } catch (e) {
-      attempts.push({ host, ok: false, ms: Date.now() - started, error: String(e.message || e).slice(0, 120) });
+      attempts.push({ host, ok: false, ms: Date.now() - started, error: String(e.message || e).slice(0, 240) });
       throw e;
     }
   };

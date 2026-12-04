@@ -23,10 +23,10 @@ test("queries mirrors in parallel and returns the first good answer", async () =
   const orig = globalThis.fetch;
   globalThis.fetch = async (url, opts) => {
     calls.push({ url, ua: opts.headers["User-Agent"] });
-    if (calls.length === 1) return { ok: false, status: 429 };
+    if (calls.length === 1) return { ok: false, status: 429, text: async () => "<p>Too many requests</p>" };
     return {
       ok: true,
-      json: async () => ({ elements: [
+      text: async () => JSON.stringify({ elements: [
         { type: "node", id: 1, lat: 53.79, lon: -1.55, tags: { amenity: "police", name: "Test Station" } },
       ] }),
     };
@@ -36,7 +36,7 @@ test("queries mirrors in parallel and returns the first good answer", async () =
     await handler({ query: { lat: "53.7997", lon: "-1.5492", radius: "15000" } }, res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.police[0].name, "Test Station");
-    assert.ok(res.body.attempts.some((a) => a.error === "HTTP 429"));
+    assert.ok(res.body.attempts.some((a) => a.error === "HTTP 429:  Too many requests "));
     assert.equal(calls.length, 4);
     assert.match(calls[0].ua, /nearest-help/);
     assert.match(res.headers["Cache-Control"], /s-maxage/);
