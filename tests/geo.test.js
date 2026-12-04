@@ -85,3 +85,22 @@ test("cleanResults drops non-public police sites and merges duplicates", () => {
   assert.deepEqual(hospitals.map((h) => h.name).sort(), ["Leeds General Infirmary", "St James's Hospital A&E"]);
   assert.deepEqual(police.map((p) => p.name).sort(), ["Leeds Central Police Station", "Stainbeck Police Station"]);
 });
+
+test("filters specialist hospitals and non-public police sites", () => {
+  const { hospitals, police } = cleanResults({
+    hospitals: [
+      { name: "Moorfields Eye Hospital (City Road campus)", lat: 51.527, lon: -0.090 },
+      { name: "Highgate Mental Health Centre", lat: 51.566, lon: -0.142 },
+      { name: "St Thomas' Hospital", lat: 51.499, lon: -0.118 },
+    ],
+    police: [
+      { name: "Former smallest police station of England", lat: 51.5079, lon: -0.1272 },
+      { name: "Metropolitan Police Forensic Science Laboratory", lat: 51.494, lon: -0.117 },
+      { name: "Croydon Custody Centre", lat: 51.385, lon: -0.099 },
+      { name: "Holloway Police Station", lat: 51.562, lon: -0.116, openingHours: 'Mo-Su "by appointment - no public desk"' },
+      { name: "Charing Cross Police Station", lat: 51.5097, lon: -0.1250 },
+    ],
+  });
+  assert.deepEqual(hospitals.map((h) => h.name), ["St Thomas' Hospital"]);
+  assert.deepEqual(police.map((p) => p.name), ["Charing Cross Police Station"]);
+});

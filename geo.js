@@ -101,9 +101,14 @@ export function looksLikePostcode(s) {
 }
 
 // Police premises that aren't stations the public can go to.
-const NON_PUBLIC_POLICE = /data cent(re|er)|learning|training|development cent|npas|air support|helicopter|garage|workshop|stores|firearms|dog (section|unit)|mounted|marine unit|complex|control room|call cent/i;
+const NON_PUBLIC_POLICE = /data cent(re|er)|learning|training|development cent|npas|air support|helicopter|garage|workshop|stores|firearms|dog (section|unit)|mounted|marine unit|complex|control room|call cent|former|old police|forensic|laborator|crime agency|custody|no public desk/i;
 
-export const isPublicPoliceStation = (p) => !NON_PUBLIC_POLICE.test(p.name || "");
+export const isPublicPoliceStation = (p) =>
+  !NON_PUBLIC_POLICE.test(p.name || "") && !NON_PUBLIC_POLICE.test(p.openingHours || "");
+
+// Specialist hospitals tagged emergency=yes that aren't general A&Es.
+const SPECIALIST_HOSPITAL = /mental health|psychiatric|eye hospital|dental|maternity|hospice/i;
+export const isGeneralAE = (p) => !SPECIALIST_HOSPITAL.test(p.name || "");
 
 const UNNAMED = new Set(["Police station", "Hospital (A&E)"]);
 const infoScore = (p) =>
@@ -122,7 +127,7 @@ export function dedupeNearby(places, metres = 300) {
 
 export function cleanResults({ hospitals, police }) {
   return {
-    hospitals: dedupeNearby(hospitals, 400),
+    hospitals: dedupeNearby(hospitals, 400).filter(isGeneralAE),
     // Dedupe before filtering so an unnamed pin on a non-public site
     // (e.g. a helicopter base) is absorbed by the named one, then dropped.
     police: dedupeNearby(police, 150).filter(isPublicPoliceStation),

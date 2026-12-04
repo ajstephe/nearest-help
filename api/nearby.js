@@ -22,8 +22,9 @@ export default async function handler(req, res) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inUK(lat, lon)) {
     return res.status(400).json({ error: "lat/lon must be a UK location" });
   }
-  // Round to ~110 m so nearby users share cached results.
-  const origin = { lat: Math.round(lat * 1000) / 1000, lon: Math.round(lon * 1000) / 1000 };
+  // Round to ~1 km so nearby users share cached results (the browser
+  // re-measures distances from the exact location, so this costs nothing).
+  const origin = { lat: Math.round(lat * 100) / 100, lon: Math.round(lon * 100) / 100 };
   const body = "data=" + encodeURIComponent(buildOverpassQuery(origin, radius));
 
   // Ask every mirror at once and take the first good answer: public
