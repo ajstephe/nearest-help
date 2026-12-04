@@ -1,4 +1,5 @@
 import { TRAUMA_CENTRES } from "./data/trauma-centres.js";
+import { EXTRA_AE } from "./data/extra-ae.js";
 import {
   nearest,
   formatDistance,
@@ -6,6 +7,7 @@ import {
   parseOverpass,
   cleanResults,
   pickAE,
+  isGeneralAE,
   directionsUrl,
   appleMapsUrl,
   looksLikePostcode,
@@ -105,7 +107,7 @@ async function findNearby(origin, { childMode }) {
   const data = snap || (await fetchLive(origin));
   if (snap) setDataNote(snap.generated);
   return {
-    hospitals: nearest(origin, pickAE(data.hospitals, TRAUMA_CENTRES, { childMode }), 3),
+    hospitals: nearest(origin, pickAE([...data.hospitals.filter(isGeneralAE), ...EXTRA_AE], TRAUMA_CENTRES, { childMode }), 3),
     police: nearest(origin, data.police, 3),
   };
 }

@@ -122,3 +122,17 @@ test("pickAE doesn't duplicate a trauma centre already in the A&E list", () => {
   const names = pickAE(osm, TRAUMA_CENTRES).map((h) => h.name);
   assert.equal(names.filter((n) => n === "Leeds General Infirmary").length, 1);
 });
+
+import { isGeneralAE } from "../geo.js";
+
+test("isGeneralAE drops private hospitals and minor injuries units", () => {
+  for (const name of ["The Duchy Hospital", "Tunbridge Wells Nuffield Hospital", "Guisborough Priory Hospital MIU", "Potters Bar Clinic"])
+    assert.ok(!isGeneralAE({ name }), name);
+  assert.ok(!isGeneralAE({ name: "Some Hospital", private: true }));
+  assert.ok(isGeneralAE({ name: "Raigmore Hospital" }));
+});
+
+test("Cardiff's trauma centre is University Hospital of Wales", () => {
+  const [first] = nearest({ lat: 51.4816, lon: -3.1791 }, TRAUMA_CENTRES, 1);
+  assert.equal(first.name, "University Hospital of Wales");
+});

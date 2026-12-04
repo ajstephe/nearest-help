@@ -77,6 +77,7 @@ export function parseOverpass(json) {
       website: tags.website || tags["contact:website"] || null,
       address: addressOf(tags),
       openingHours: tags.opening_hours || null,
+      private: tags["operator:type"] === "private" || tags.operator_type === "private",
     };
     if (tags.amenity === "police") {
       police.push({ ...place, name: place.name || "Police station" });
@@ -106,9 +107,10 @@ const NON_PUBLIC_POLICE = /data cent(re|er)|learning|training|development cent|n
 export const isPublicPoliceStation = (p) =>
   !NON_PUBLIC_POLICE.test(p.name || "") && !NON_PUBLIC_POLICE.test(p.openingHours || "");
 
-// Specialist hospitals tagged emergency=yes that aren't general A&Es.
-const SPECIALIST_HOSPITAL = /mental health|psychiatric|eye hospital|dental|maternity|hospice/i;
-export const isGeneralAE = (p) => !SPECIALIST_HOSPITAL.test(p.name || "");
+// Places tagged emergency=yes that aren't general A&Es: specialist and
+// private hospitals, minor injuries units and walk-in clinics.
+const NOT_GENERAL_AE = /mental health|psychiatric|eye hospital|dental|maternity|hospice|\bMIU\b|minor injur|walk-in|urgent treatment|nuffield|spire |\bBMI\b|circle health|ramsay|\bHCA\b|private|priory|bupa|\bclinic\b|duchy hospital/i;
+export const isGeneralAE = (p) => !p.private && !NOT_GENERAL_AE.test(p.name || "");
 
 const UNNAMED = new Set(["Police station", "Hospital (A&E)"]);
 const infoScore = (p) =>

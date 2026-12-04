@@ -9,6 +9,7 @@ on:
   push:
     paths:
       - scripts/build-places.mjs
+      - geo.js
       - .github/workflows/refresh-places.yml
 
 permissions:
