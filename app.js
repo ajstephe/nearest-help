@@ -214,15 +214,39 @@ const POPUP_OPTS = { autoPanPaddingTopLeft: [60, 20], autoPanPaddingBottomRight:
 const PIN_COLOURS = { hospital: "#e11d48", police: "#2563eb", you: "#10b981" };
 
 // Teardrop map pin as an inline SVG, with a short label inside the head.
-function pinIcon(colour, label) {
-  const small = label.length > 1;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="46" viewBox="0 0 34 46" aria-hidden="true">
+// Secondary pins (2nd/3rd closest) are smaller and faded.
+function pinIcon(colour, label, { small = false } = {}) {
+  const [w, h] = small ? [26, 36] : [34, 46];
+  const font = label.length > 3 ? 8 : label.length > 1 ? (small ? 9 : 10) : 15;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 34 46" aria-hidden="true">
     <path d="M17 45c-1-4-4-8-8-13C5 27 1 23 1 17A16 16 0 0 1 33 17c0 6-4 10-8 15-4 5-7 9-8 13z"
-      fill="${colour}" stroke="#fff" stroke-width="2"/>
-    <text x="17" y="${small ? 21 : 23}" text-anchor="middle" font-family="system-ui,sans-serif"
-      font-size="${small ? 10 : 15}" font-weight="700" fill="#fff">${escapeHtml(label)}</text>
+      fill="${colour}" stroke="#fff" stroke-width="${small ? 2.5 : 2}"/>
+    <text x="17" y="${17 + font * 0.36}" text-anchor="middle" font-family="system-ui,sans-serif"
+      font-size="${font * (small ? 34 / 26 : 1)}" font-weight="700" fill="#fff">${escapeHtml(label)}</text>
   </svg>`;
-  return L.divIcon({ className: "pin", html: svg, iconSize: [34, 46], iconAnchor: [17, 45], popupAnchor: [0, -40] });
+  return L.divIcon({
+    className: small ? "pin pin-alt" : "pin",
+    html: svg,
+    iconSize: [w, h],
+    iconAnchor: [w / 2, h - 1],
+    popupAnchor: [0, -h + 6],
+  });
+}
+
+const ORDINAL = ["Nearest", "2nd nearest", "3rd nearest"];
+
+// Every place shown in the lists, tagged for the map: the closest of each
+// kind is a big pin (T, A, P), the runners-up small faded ones (T2, A2, A3…).
+function mapVenues({ trauma, hospitals, police }) {
+  const out = [];
+  const add = (list, kind, letter, role, max) =>
+    list.slice(0, max).forEach((p, i) =>
+      out.push({ ...p, kind, primary: i === 0, label: i === 0 ? letter : letter + (i + 1), role: `${ORDINAL[i]} ${role}` })
+    );
+  add(trauma, "hospital", "T", "major trauma centre", 2);
+  add(hospitals, "hospital", "A", "A&E", 3);
+  add(police, "police", "P", "police station", 3);
+  return out;
 }
 
 function render(origin, { trauma, hospitals, police }, { loading = false } = {}) {
@@ -240,31 +264,36 @@ function render(origin, { trauma, hospitals, police }, { loading = false } = {})
   markersLayer.clearLayers();
   const pts = [[origin.lat, origin.lon]];
 
-  const venues = [
-    trauma[0] && { ...trauma[0], kind: "hospital", letter: "T", role: "Major trauma centre" },
-    hospitals[0] && { ...hospitals[0], kind: "hospital", letter: "A", role: "A&E" },
-    police[0] && { ...police[0], kind: "police", letter: "P", role: "Police station" },
-  ].filter(Boolean);
+  const venues = mapVenues({ trauma, hospitals, police });
+  // Fit the map to the closest places plus runners-up within reach (5 km,
+  // or twice the furthest closest place), so one distant hospital doesn't
+  // zoom the map right out. Pins outside the view are there when you pan.
+  const reach = Math.max(0, ...venues.filter((v) => v.primary).map((v) => v.distanceKm));
+  const inView = (v) => v.primary || v.distanceKm <= Math.max(reach * 2, 5);
 
   for (const pin of groupPins(venues)) {
-    pts.push([pin.lat, pin.lon]);
-    const letters = pin.items.map((v) => v.letter).join("");
+    const primary = pin.items.filter((v) => v.primary);
+    const label = (primary.length ? primary : pin.items).map((v) => v.label).join("");
+    if (pin.items.some(inView)) pts.push([pin.lat, pin.lon]);
     const body = pin.items
       .map((v) => `<div class="pop-role">${escapeHtml(v.role)}</div><strong>${escapeHtml(v.name)}</strong> · ${formatDistance(v.distanceKm)}`)
       .join("<hr>");
     L.marker([pin.lat, pin.lon], {
-      icon: pinIcon(PIN_COLOURS[pin.kind], letters),
+      icon: pinIcon(PIN_COLOURS[pin.kind], label, { small: !primary.length }),
       title: pin.items.map((v) => `${v.role}: ${v.name}`).join(" / "),
       riseOnHover: true,
+      zIndexOffset: primary.length ? 500 : 0,
     })
       .bindPopup(`${body}<div class="pop-actions"><a href="${directionsUrl(pin)}" target="_blank" rel="noopener">Directions</a></div>`, POPUP_OPTS)
       .addTo(markersLayer);
   }
 
+  // "You" is a pulsing dot rather than a pin, so it never hides a pin.
   L.marker([origin.lat, origin.lon], {
-    icon: pinIcon(PIN_COLOURS.you, "You"),
+    icon: L.divIcon({ className: "you-dot", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] }),
     title: "You are here",
     zIndexOffset: 1000,
+    keyboard: false,
   })
     .bindPopup("<strong>You are here</strong>", POPUP_OPTS)
     .addTo(markersLayer);
