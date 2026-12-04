@@ -83,12 +83,36 @@ async function fetchOverpass(origin, radiusM) {
 // UK-wide snapshot of A&Es and police stations, rebuilt weekly from
 // OpenStreetMap (see scripts/build-places.mjs). Loaded once and cached.
 let snapshotPromise;
-function loadSnapshot() {
-  snapshotPromise ??= fetch("./data/places.json")
+function loadSnapshot({ force = false } = {}) {
+  if (force) snapshotPromise = null;
+  // cache: "reload" skips the browser's HTTP cache; the service worker then
+  // stores the fresh copy for offline use.
+  snapshotPromise ??= fetch("./data/places.json", force ? { cache: "reload" } : {})
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => (d?.hospitals?.length && d?.police?.length ? d : null))
     .catch(() => null);
   return snapshotPromise;
+}
+
+async function refreshData() {
+  const btn = $("#refresh-data");
+  btn.disabled = true;
+  btn.textContent = "Refreshing…";
+  const snap = await loadSnapshot({ force: true });
+  btn.disabled = false;
+  btn.textContent = "↻ Refresh data";
+  if (!snap) {
+    setStatus("Couldn't download the latest data. You're offline, or the server is unreachable - try again shortly.", true);
+    return;
+  }
+  setDataNote(snap.generated);
+  setStatus(
+    `Data refreshed: ${snap.hospitals.length} A&Es and ${snap.police.length} police stations, updated ${fmtDate(snap.generated)}.`
+  );
+  if (last) {
+    await run(last.origin, last.label);
+    setStatus(`Data refreshed and results updated: ${snap.hospitals.length} A&Es and ${snap.police.length} police stations, updated ${fmtDate(snap.generated)}.`);
+  }
 }
 
 async function fetchLive(origin) {
@@ -112,9 +136,12 @@ async function findNearby(origin, { childMode }) {
   };
 }
 
+const fmtDate = (iso) =>
+  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
 function setDataNote(iso) {
   const el = document.querySelector("#data-date");
-  if (el && iso) el.textContent = ` A&E and police list last updated ${new Date(iso).toLocaleDateString("en-GB")}.`;
+  if (el && iso) el.textContent = ` updated ${fmtDate(iso)}`;
 }
 
 function escapeHtml(s) {
@@ -242,6 +269,8 @@ async function usePostcode(e) {
   }
 }
 
+$("#refresh-data").addEventListener("click", refreshData);
+loadSnapshot().then((d) => (d ? setDataNote(d.generated) : ($("#data-date").textContent = " not downloaded yet")));
 $("#locate").addEventListener("click", useMyLocation);
 $("#postcode-form").addEventListener("submit", usePostcode);
 $("#child-mode").addEventListener("change", () => {

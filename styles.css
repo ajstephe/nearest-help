@@ -49,6 +49,10 @@ header p { margin: 0 0 16px; color: var(--muted); }
 }
 .toggle { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 0.9rem; }
 .loc { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
+.loc-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+.data-note { margin-top: 4px; }
+.btn.small { white-space: nowrap; flex-shrink: 0; min-height: 32px; padding: 4px 10px; font-size: 0.85rem; font-weight: 500; }
+.btn:disabled { opacity: 0.6; cursor: progress; }
 
 .status { padding: 10px 14px; border-radius: 10px; background: #dbeafe; color: #1e3a8a; }
 .status.error { background: #fee2e2; color: #7f1d1d; }
