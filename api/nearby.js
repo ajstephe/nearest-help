@@ -2,7 +2,7 @@
 // Browsers often get rate-limited or blocked by public Overpass servers;
 // from here we can send a proper User-Agent, try several mirrors with
 // timeouts, and cache results at Vercel's edge.
-import { buildOverpassQuery, parseOverpass } from "../geo.js";
+import { buildOverpassQuery, parseOverpass, cleanResults } from "../geo.js";
 
 const ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
@@ -26,9 +26,13 @@ export default async function handler(req, res) {
   const origin = { lat: Math.round(lat * 1000) / 1000, lon: Math.round(lon * 1000) / 1000 };
   const body = "data=" + encodeURIComponent(buildOverpassQuery(origin, radius));
 
+  // Ask every mirror at once and take the first good answer: public
+  // Overpass servers are often down, rate-limiting or very slow.
   const attempts = [];
-  for (const url of ENDPOINTS) {
+  const controllers = ENDPOINTS.map(() => new AbortController());
+  const tryOne = async (url, i) => {
     const started = Date.now();
+    const host = new URL(url).host;
     try {
       const r = await fetch(url, {
         method: "POST",
@@ -38,20 +42,26 @@ export default async function handler(req, res) {
           Accept: "application/json",
         },
         body,
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.any([controllers[i].signal, AbortSignal.timeout(25000)]),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const data = parseOverpass(await r.json());
-      res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
-      return res.status(200).json({
-        ...data,
-        source: new URL(url).host,
-        attempts: [...attempts, { host: new URL(url).host, ok: true, ms: Date.now() - started }],
-      });
+      const json = await r.json();
+      if (json.remark && /error|timed out/i.test(json.remark)) throw new Error(json.remark);
+      attempts.push({ host, ok: true, ms: Date.now() - started });
+      return { host, data: cleanResults(parseOverpass(json)) };
     } catch (e) {
-      attempts.push({ host: new URL(url).host, ok: false, ms: Date.now() - started, error: String(e.message || e) });
+      attempts.push({ host, ok: false, ms: Date.now() - started, error: String(e.message || e).slice(0, 120) });
+      throw e;
     }
+  };
+
+  try {
+    const { host, data } = await Promise.any(ENDPOINTS.map(tryOne));
+    controllers.forEach((c) => c.abort());
+    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+    return res.status(200).json({ ...data, source: host, attempts });
+  } catch {
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(502).json({ error: "All map data servers failed", attempts });
   }
-  res.setHeader("Cache-Control", "no-store");
-  return res.status(502).json({ error: "All map data servers failed", attempts });
 }

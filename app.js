@@ -4,6 +4,7 @@ import {
   formatDistance,
   buildOverpassQuery,
   parseOverpass,
+  cleanResults,
   directionsUrl,
   appleMapsUrl,
   looksLikePostcode,
@@ -52,7 +53,7 @@ async function fetchDirect(origin, radiusM) {
         body,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return parseOverpass(await res.json());
+      return cleanResults(parseOverpass(await res.json()));
     } catch (e) {
       lastErr = e;
     }

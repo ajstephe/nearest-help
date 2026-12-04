@@ -61,3 +61,27 @@ test("formatDistance uses miles", () => {
   assert.equal(formatDistance(1.609344), "1.0 mi");
   assert.equal(formatDistance(0.05), "< 0.1 mi");
 });
+
+import { cleanResults } from "../geo.js";
+
+test("cleanResults drops non-public police sites and merges duplicates", () => {
+  const P = (name, lat, lon, extra = {}) => ({ name, lat, lon, phone: null, address: "", website: null, ...extra });
+  const { hospitals, police } = cleanResults({
+    hospitals: [
+      P("St James's Hospital A&E", 53.806396, -1.5213303, { phone: "+44 113 243 3144" }),
+      P("St. James's University Hospital", 53.8071812, -1.5215566),
+      P("Leeds General Infirmary", 53.8023566, -1.5528519),
+    ],
+    police: [
+      P("West Yorkshire Police Data Centre", 53.7756, -1.7257),
+      P("NPAS 31 - Carr Gate", 53.7110137, -1.5390263),
+      P("Police station", 53.711495, -1.5392739),
+      P("West Yorkshire Police Learning & Development Centre", 53.71266, -1.53899),
+      P("Stainbeck Police Station", 53.8278956, -1.5457918),
+      P("Police station", 53.8279328, -1.5457454, { address: "Leeds, LS7 3QU" }),
+      P("Leeds Central Police Station", 53.8003617, -1.5527326),
+    ],
+  });
+  assert.deepEqual(hospitals.map((h) => h.name).sort(), ["Leeds General Infirmary", "St James's Hospital A&E"]);
+  assert.deepEqual(police.map((p) => p.name).sort(), ["Leeds Central Police Station", "Stainbeck Police Station"]);
+});

@@ -99,3 +99,32 @@ export function appleMapsUrl({ lat, lon, name }) {
 export function looksLikePostcode(s) {
   return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(s.trim());
 }
+
+// Police premises that aren't stations the public can go to.
+const NON_PUBLIC_POLICE = /data cent(re|er)|learning|training|development cent|npas|air support|helicopter|garage|workshop|stores|firearms|dog (section|unit)|mounted|marine unit|complex|control room|call cent/i;
+
+export const isPublicPoliceStation = (p) => !NON_PUBLIC_POLICE.test(p.name || "");
+
+const UNNAMED = new Set(["Police station", "Hospital (A&E)"]);
+const infoScore = (p) =>
+  (UNNAMED.has(p.name) ? 0 : 4) + (p.phone ? 2 : 0) + (p.address ? 1 : 0) + (p.website ? 1 : 0);
+
+// Collapse entries within `metres` of each other (e.g. a hospital mapped as
+// both a building and an A&E entrance point), keeping the most informative.
+export function dedupeNearby(places, metres = 300) {
+  const sorted = [...places].sort((a, b) => infoScore(b) - infoScore(a));
+  const kept = [];
+  for (const p of sorted) {
+    if (!kept.some((k) => haversineKm(k, p) * 1000 < metres)) kept.push(p);
+  }
+  return kept;
+}
+
+export function cleanResults({ hospitals, police }) {
+  return {
+    hospitals: dedupeNearby(hospitals, 400),
+    // Dedupe before filtering so an unnamed pin on a non-public site
+    // (e.g. a helicopter base) is absorbed by the named one, then dropped.
+    police: dedupeNearby(police, 150).filter(isPublicPoliceStation),
+  };
+}

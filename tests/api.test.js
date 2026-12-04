@@ -18,7 +18,7 @@ test("rejects non-UK or missing coordinates", async () => {
   }
 });
 
-test("falls through failing mirrors and returns parsed data", async () => {
+test("queries mirrors in parallel and returns the first good answer", async () => {
   const calls = [];
   const orig = globalThis.fetch;
   globalThis.fetch = async (url, opts) => {
@@ -36,8 +36,8 @@ test("falls through failing mirrors and returns parsed data", async () => {
     await handler({ query: { lat: "53.7997", lon: "-1.5492", radius: "15000" } }, res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.police[0].name, "Test Station");
-    assert.equal(res.body.attempts[0].error, "HTTP 429");
-    assert.equal(calls.length, 2);
+    assert.ok(res.body.attempts.some((a) => a.error === "HTTP 429"));
+    assert.equal(calls.length, 4);
     assert.match(calls[0].ua, /nearest-help/);
     assert.match(res.headers["Cache-Control"], /s-maxage/);
   } finally {
