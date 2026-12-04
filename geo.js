@@ -158,3 +158,15 @@ export function pickAE(hospitals, centres, { childMode = false } = {}) {
   const all = withTraumaCentres(hospitals, centres);
   return childMode ? all : all.filter((h) => !isChildrensHospital(h));
 }
+
+// Combine venues that sit on the same spot (e.g. a trauma centre that is also
+// the nearest A&E) into one pin carrying every label.
+export function groupPins(venues, metres = 150) {
+  const pins = [];
+  for (const v of venues) {
+    const hit = pins.find((p) => p.kind === v.kind && haversineKm(p, v) * 1000 < metres);
+    if (hit) hit.items.push(v);
+    else pins.push({ kind: v.kind, lat: v.lat, lon: v.lon, items: [v] });
+  }
+  return pins;
+}

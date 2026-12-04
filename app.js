@@ -7,6 +7,7 @@ import {
   parseOverpass,
   cleanResults,
   pickAE,
+  groupPins,
   isGeneralAE,
   directionsUrl,
   appleMapsUrl,
@@ -178,6 +179,23 @@ function section(id, title, icon, items, emptyMsg) {
 
 const TYPE_LABEL = { adult: "Adults", children: "Children", both: "Adults & children" };
 
+// Keep popups clear of the zoom buttons in the top-left corner.
+const POPUP_OPTS = { autoPanPaddingTopLeft: [60, 20], autoPanPaddingBottomRight: [20, 20] };
+
+const PIN_COLOURS = { hospital: "#dc2626", police: "#1d4ed8", you: "#16a34a" };
+
+// Teardrop map pin as an inline SVG, with a short label inside the head.
+function pinIcon(colour, label) {
+  const small = label.length > 1;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="34" height="46" viewBox="0 0 34 46" aria-hidden="true">
+    <path d="M17 45c-1-4-4-8-8-13C5 27 1 23 1 17A16 16 0 0 1 33 17c0 6-4 10-8 15-4 5-7 9-8 13z"
+      fill="${colour}" stroke="#fff" stroke-width="2"/>
+    <text x="17" y="${small ? 21 : 23}" text-anchor="middle" font-family="system-ui,sans-serif"
+      font-size="${small ? 10 : 15}" font-weight="700" fill="#fff">${escapeHtml(label)}</text>
+  </svg>`;
+  return L.divIcon({ className: "pin", html: svg, iconSize: [34, 46], iconAnchor: [17, 45], popupAnchor: [0, -40] });
+}
+
 function render(origin, { trauma, hospitals, police }) {
   resultsEl.innerHTML =
     section("trauma", "Major trauma centre", "🏥", trauma, "No major trauma centre found.") +
@@ -189,19 +207,39 @@ function render(origin, { trauma, hospitals, police }) {
   if (!map) return;
   markersLayer.clearLayers();
   const pts = [[origin.lat, origin.lon]];
-  L.circleMarker([origin.lat, origin.lon], { radius: 8, color: "#1d4ed8", fillOpacity: 0.9 })
-    .bindPopup("You are here")
-    .addTo(markersLayer);
-  const add = (p, color) => {
-    pts.push([p.lat, p.lon]);
-    L.circleMarker([p.lat, p.lon], { radius: 8, color, fillOpacity: 0.8 })
-      .bindPopup(`<strong>${escapeHtml(p.name)}</strong><br>${formatDistance(p.distanceKm)}`)
+
+  const venues = [
+    trauma[0] && { ...trauma[0], kind: "hospital", letter: "T", role: "Major trauma centre" },
+    hospitals[0] && { ...hospitals[0], kind: "hospital", letter: "A", role: "A&E" },
+    police[0] && { ...police[0], kind: "police", letter: "P", role: "Police station" },
+  ].filter(Boolean);
+
+  for (const pin of groupPins(venues)) {
+    pts.push([pin.lat, pin.lon]);
+    const letters = pin.items.map((v) => v.letter).join("");
+    const body = pin.items
+      .map((v) => `<div class="pop-role">${escapeHtml(v.role)}</div><strong>${escapeHtml(v.name)}</strong> · ${formatDistance(v.distanceKm)}`)
+      .join("<hr>");
+    L.marker([pin.lat, pin.lon], {
+      icon: pinIcon(PIN_COLOURS[pin.kind], letters),
+      title: pin.items.map((v) => `${v.role}: ${v.name}`).join(" / "),
+      riseOnHover: true,
+    })
+      .bindPopup(`${body}<div class="pop-actions"><a href="${directionsUrl(pin)}" target="_blank" rel="noopener">Directions</a></div>`, POPUP_OPTS)
       .addTo(markersLayer);
-  };
-  if (trauma[0]) add(trauma[0], "#b91c1c");
-  if (hospitals[0]) add(hospitals[0], "#ea580c");
-  if (police[0]) add(police[0], "#1e3a8a");
-  map.fitBounds(pts, { padding: [30, 30], maxZoom: 14 });
+  }
+
+  L.marker([origin.lat, origin.lon], {
+    icon: pinIcon(PIN_COLOURS.you, "You"),
+    title: "You are here",
+    zIndexOffset: 1000,
+  })
+    .bindPopup("<strong>You are here</strong>", POPUP_OPTS)
+    .addTo(markersLayer);
+
+  // Extra room at the top for the pin heads; zoom in further when everything
+  // is close together so pins don't overlap.
+  map.fitBounds(pts, { paddingTopLeft: [40, 60], paddingBottomRight: [40, 20], maxZoom: 17 });
 }
 
 let last = null;

@@ -136,3 +136,16 @@ test("Cardiff's trauma centre is University Hospital of Wales", () => {
   const [first] = nearest({ lat: 51.4816, lon: -3.1791 }, TRAUMA_CENTRES, 1);
   assert.equal(first.name, "University Hospital of Wales");
 });
+
+import { groupPins } from "../geo.js";
+
+test("groupPins merges a trauma centre that is also the nearest A&E", () => {
+  const pins = groupPins([
+    { kind: "hospital", letter: "T", lat: 53.8020, lon: -1.5520 },
+    { kind: "hospital", letter: "A", lat: 53.80236, lon: -1.55285 },
+    { kind: "police", letter: "P", lat: 53.80036, lon: -1.55273 },
+  ]);
+  assert.equal(pins.length, 2);
+  assert.deepEqual(pins[0].items.map((i) => i.letter), ["T", "A"]);
+  assert.equal(pins[1].kind, "police");
+});
