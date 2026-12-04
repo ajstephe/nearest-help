@@ -5,6 +5,7 @@ import {
   buildOverpassQuery,
   parseOverpass,
   cleanResults,
+  pickAE,
   directionsUrl,
   appleMapsUrl,
   looksLikePostcode,
@@ -77,7 +78,18 @@ async function fetchOverpass(origin, radiusM) {
   return fetchDirect(origin, radiusM);
 }
 
-async function findNearby(origin) {
+// UK-wide snapshot of A&Es and police stations, rebuilt weekly from
+// OpenStreetMap (see scripts/build-places.mjs). Loaded once and cached.
+let snapshotPromise;
+function loadSnapshot() {
+  snapshotPromise ??= fetch("./data/places.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => (d?.hospitals?.length && d?.police?.length ? d : null))
+    .catch(() => null);
+  return snapshotPromise;
+}
+
+async function fetchLive(origin) {
   let best = { hospitals: [], police: [] };
   for (const r of RADII_M) {
     setStatus(`Searching within ${Math.round(r / 1609)} miles…`);
@@ -85,10 +97,22 @@ async function findNearby(origin) {
     best = found;
     if (found.hospitals.length && found.police.length) break;
   }
+  return best;
+}
+
+async function findNearby(origin, { childMode }) {
+  const snap = await loadSnapshot();
+  const data = snap || (await fetchLive(origin));
+  if (snap) setDataNote(snap.generated);
   return {
-    hospitals: nearest(origin, best.hospitals, 3),
-    police: nearest(origin, best.police, 3),
+    hospitals: nearest(origin, pickAE(data.hospitals, TRAUMA_CENTRES, { childMode }), 3),
+    police: nearest(origin, data.police, 3),
   };
+}
+
+function setDataNote(iso) {
+  const el = document.querySelector("#data-date");
+  if (el && iso) el.textContent = ` A&E and police list last updated ${new Date(iso).toLocaleDateString("en-GB")}.`;
 }
 
 function escapeHtml(s) {
@@ -165,7 +189,7 @@ async function run(origin, label) {
   // Show trauma centres immediately; they're bundled and need no network.
   render(origin, { trauma, hospitals: [], police: [] });
   try {
-    const { hospitals, police } = await findNearby(origin);
+    const { hospitals, police } = await findNearby(origin, { childMode: childOnly });
     render(origin, { trauma, hospitals, police });
     setStatus("");
   } catch (e) {

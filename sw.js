@@ -1,13 +1,18 @@
 // Caches the app shell so it opens without signal. Live A&E/police lookups
 // still need a connection; the bundled trauma centre list works offline.
-const CACHE = "nearest-help-v1";
+const CACHE = "nearest-help-v2";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./app.js", "./geo.js",
-  "./data/trauma-centres.js", "./manifest.webmanifest", "./icon.svg",
+  "./data/trauma-centres.js", "./data/places.json", "./manifest.webmanifest", "./icon.svg",
   "./vendor/leaflet/leaflet.js", "./vendor/leaflet/leaflet.css",
 ];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Cache files one by one so a single missing file can't break install.
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.allSettled(SHELL.map((u) => c.add(u))))
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(

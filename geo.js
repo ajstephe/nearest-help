@@ -133,3 +133,26 @@ export function cleanResults({ hospitals, police }) {
     police: dedupeNearby(police, 150).filter(isPublicPoliceStation),
   };
 }
+
+// Children's hospitals: hidden from the A&E list unless the patient is a child.
+const CHILDRENS = /child|paediatric|pediatric|sick kids|alder hey|great ormond/i;
+export const isChildrensHospital = (p) => CHILDRENS.test(p.name || "");
+
+// Every major trauma centre has an emergency department, but OpenStreetMap
+// doesn't always tag it (e.g. Royal Infirmary of Edinburgh). Add any MTC
+// that isn't already within `metres` of a listed A&E.
+// A children's hospital on the same campus doesn't count as covering an
+// adult trauma centre (e.g. Edinburgh's Little France site).
+export function withTraumaCentres(hospitals, centres, metres = 400) {
+  const extra = centres
+    .filter((c) => !hospitals.some((h) =>
+      haversineKm(h, c) * 1000 < metres && (c.type === "children" || !isChildrensHospital(h))
+    ))
+    .map(({ name, town, lat, lon }) => ({ name, lat, lon, address: town }));
+  return [...hospitals, ...extra];
+}
+
+export function pickAE(hospitals, centres, { childMode = false } = {}) {
+  const all = withTraumaCentres(hospitals, centres);
+  return childMode ? all : all.filter((h) => !isChildrensHospital(h));
+}

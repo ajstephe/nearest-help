@@ -104,3 +104,21 @@ test("filters specialist hospitals and non-public police sites", () => {
   assert.deepEqual(hospitals.map((h) => h.name), ["St Thomas' Hospital"]);
   assert.deepEqual(police.map((p) => p.name), ["Charing Cross Police Station"]);
 });
+
+import { pickAE } from "../geo.js";
+
+test("pickAE adds untagged trauma centres and hides children's hospitals for adults", () => {
+  // Edinburgh: OSM only tags the children's hospital as having an A&E.
+  const osm = [{ name: "Royal Hospital for Children and Young People", lat: 55.92090, lon: -3.13960 }];
+  const origin = { lat: 55.9533, lon: -3.1883 };
+  const adult = nearest(origin, pickAE(osm, TRAUMA_CENTRES), 1);
+  assert.equal(adult[0].name, "Royal Infirmary of Edinburgh");
+  const child = pickAE(osm, TRAUMA_CENTRES, { childMode: true }).map((h) => h.name);
+  assert.ok(child.includes("Royal Hospital for Children and Young People"));
+});
+
+test("pickAE doesn't duplicate a trauma centre already in the A&E list", () => {
+  const osm = [{ name: "Leeds General Infirmary", lat: 53.80236, lon: -1.55285 }];
+  const names = pickAE(osm, TRAUMA_CENTRES).map((h) => h.name);
+  assert.equal(names.filter((n) => n === "Leeds General Infirmary").length, 1);
+});
