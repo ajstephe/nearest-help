@@ -158,7 +158,7 @@ const icon = (id) => `<svg class="ic"><use href="#i-${id}"/></svg>`;
 
 function topCard(p) {
   const phone = p.phone
-    ? `<a class="btn btn-soft" href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${icon("phone")}Call</a>`
+    ? `<a class="btn btn-soft" href="${telHref(p.phone)}">${icon("phone")}Call ${escapeHtml(p.phone)}</a>`
     : "";
   const site = p.website
     ? `<a class="btn btn-soft" href="${escapeHtml(p.website)}" target="_blank" rel="noopener">${icon("globe")}Website</a>`
@@ -179,11 +179,19 @@ function topCard(p) {
     </li>`;
 }
 
-const altRow = (p) => `
-  <a class="alt" href="${directionsUrl(p)}" target="_blank" rel="noopener">
-    <span class="alt-name">${escapeHtml(p.name)}</span>
-    <span class="alt-dist">${formatDistance(p.distanceKm)}</span>${icon("chevron")}
-  </a>`;
+const telHref = (phone) => `tel:${escapeHtml(String(phone).replace(/[^\d+]/g, ""))}`;
+
+// 2nd and 3rd closest: name, distance and quick Call / Directions buttons.
+const altRow = (p, i) => `
+  <div class="alt">
+    <span class="alt-rank">${i + 2}</span>
+    <div class="alt-main">
+      <span class="alt-name">${escapeHtml(p.name)}</span>
+      <span class="alt-dist">${formatDistance(p.distanceKm)}${p.town ? ` · ${escapeHtml(p.town)}` : ""}</span>
+    </div>
+    ${p.phone ? `<a class="icon-btn" href="${telHref(p.phone)}" aria-label="Call ${escapeHtml(p.name)}" title="Call ${escapeHtml(p.phone)}">${icon("phone")}</a>` : ""}
+    <a class="icon-btn go" href="${directionsUrl(p)}" target="_blank" rel="noopener" aria-label="Directions to ${escapeHtml(p.name)}">${icon("nav")}</a>
+  </div>`;
 
 const SKELETON = `<div class="skel l1"></div><div class="skel l2"></div><div class="skel l3"></div>`;
 
@@ -192,7 +200,7 @@ function section(kind, title, sub, ic, items, { loading = false, emptyMsg }) {
   if (items.length) {
     const [top, ...alts] = items;
     body = `<ol class="places">${topCard(top)}</ol>` +
-      (alts.length ? `<div class="alts"><div class="alts-title">Also nearby</div>${alts.map(altRow).join("")}</div>` : "");
+      (alts.length ? `<div class="alts"><div class="alts-title">Next closest</div>${alts.map(altRow).join("")}</div>` : "");
   } else {
     body = loading ? SKELETON : `<p class="empty">${emptyMsg}</p>`;
   }
@@ -285,7 +293,7 @@ async function run(origin, label) {
   const centres = TRAUMA_CENTRES.filter((c) =>
     childOnly ? c.type !== "adult" : c.type !== "children"
   ).map((c) => ({ ...c, typeLabel: TYPE_LABEL[c.type] }));
-  const trauma = nearest(origin, centres, 2);
+  const trauma = nearest(origin, centres, 3);
 
   // Show trauma centres immediately; they're bundled and need no network.
   render(origin, { trauma, hospitals: [], police: [] }, { loading: true });

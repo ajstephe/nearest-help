@@ -127,12 +127,17 @@ export function dedupeNearby(places, metres = 300) {
   return kept;
 }
 
+// Mainland UK, Northern Ireland, the islands, Scilly and Shetland. The UK-wide
+// download also catches British overseas territories (Turks and Caicos,
+// Tristan da Cunha...), which this keeps out.
+export const inUK = (p) => p.lat > 49.8 && p.lat < 61 && p.lon > -8.7 && p.lon < 2;
+
 export function cleanResults({ hospitals, police }) {
   return {
-    hospitals: dedupeNearby(hospitals, 400).filter(isGeneralAE),
+    hospitals: dedupeNearby(hospitals.filter(inUK), 400).filter(isGeneralAE),
     // Dedupe before filtering so an unnamed pin on a non-public site
     // (e.g. a helicopter base) is absorbed by the named one, then dropped.
-    police: dedupeNearby(police, 150).filter(isPublicPoliceStation),
+    police: dedupeNearby(police.filter(inUK), 150).filter(isPublicPoliceStation),
   };
 }
 
@@ -146,12 +151,18 @@ export const isChildrensHospital = (p) => CHILDRENS.test(p.name || "");
 // A children's hospital on the same campus doesn't count as covering an
 // adult trauma centre (e.g. Edinburgh's Little France site).
 export function withTraumaCentres(hospitals, centres, metres = 400) {
+  const near = (h, c) => haversineKm(h, c) * 1000 < metres && (c.type === "children" || !isChildrensHospital(h));
+  // An A&E that is also a trauma centre takes the centre's checked phone
+  // number when it has none of its own.
+  const merged = hospitals.map((h) => {
+    if (h.phone) return h;
+    const c = centres.find((c) => c.phone && near(h, c));
+    return c ? { ...h, phone: c.phone } : h;
+  });
   const extra = centres
-    .filter((c) => !hospitals.some((h) =>
-      haversineKm(h, c) * 1000 < metres && (c.type === "children" || !isChildrensHospital(h))
-    ))
-    .map(({ name, town, lat, lon }) => ({ name, lat, lon, address: town }));
-  return [...hospitals, ...extra];
+    .filter((c) => !hospitals.some((h) => near(h, c)))
+    .map(({ name, town, lat, lon, phone }) => ({ name, lat, lon, address: town, ...(phone && { phone }) }));
+  return [...merged, ...extra];
 }
 
 export function pickAE(hospitals, centres, { childMode = false } = {}) {

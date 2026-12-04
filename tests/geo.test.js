@@ -149,3 +149,30 @@ test("groupPins merges a trauma centre that is also the nearest A&E", () => {
   assert.deepEqual(pins[0].items.map((i) => i.letter), ["T", "A"]);
   assert.equal(pins[1].kind, "police");
 });
+
+test("cleanResults drops places outside the UK (overseas territories)", () => {
+  const { hospitals, police } = cleanResults({
+    hospitals: [
+      { name: "Grace Bay Medical Center", lat: 21.79262, lon: -72.17703 },
+      { name: "Camogli Hospital", lat: -37.06814, lon: -12.3138 },
+      { name: "Gilbert Bain Hospital", lat: 60.15103, lon: -1.15596 },
+    ],
+    police: [{ name: "Grand Turk Police Station", lat: 21.46, lon: -71.14 }],
+  });
+  assert.deepEqual(hospitals.map((h) => h.name), ["Gilbert Bain Hospital"]);
+  assert.equal(police.length, 0);
+});
+
+import { withTraumaCentres } from "../geo.js";
+
+test("withTraumaCentres carries trauma centre phone numbers", () => {
+  const centres = [
+    { name: "Big MTC", town: "X", lat: 51.5, lon: -0.1, type: "adult", phone: "020 1111 1111" },
+    { name: "Far MTC", town: "Y", lat: 52.5, lon: -1.1, type: "adult", phone: "0121 222 2222" },
+  ];
+  const out = withTraumaCentres([{ name: "Big MTC A&E", lat: 51.5001, lon: -0.1 }], centres);
+  assert.equal(out[0].phone, "020 1111 1111");
+  assert.equal(out.find((h) => h.name === "Far MTC").phone, "0121 222 2222");
+  const own = withTraumaCentres([{ name: "Own", lat: 51.5001, lon: -0.1, phone: "020 9999 9999" }], centres);
+  assert.equal(own[0].phone, "020 9999 9999");
+});

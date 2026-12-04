@@ -1,0 +1,6 @@
+[
+  { "name": "The Royal Hospitals (Royal Victoria Hospital)", "lat": 54.59253, "lon": -5.955, "phone": "028 9024 0503", "source": "https://belfasttrust.hscni.net/" },
+  { "name": "Belfast City Hospital", "lat": 54.58735, "lon": -5.94439, "phone": "028 9032 9241", "source": "https://belfasttrust.hscni.net/" },
+  { "name": "Mater Hospital", "lat": 54.60875, "lon": -5.93943, "phone": "028 9074 1211", "source": "https://belfasttrust.hscni.net/" },
+  { "name": "Antrim Area Hospital", "lat": 54.73303, "lon": -6.18913, "phone": "028 9442 4000", "source": "https://www.northerntrust.hscni.net/" }
+]

@@ -4,6 +4,7 @@
 // Exits non-zero (leaving the old file alone) if the download looks wrong.
 import { writeFileSync } from "node:fs";
 import { parseOverpass, cleanResults } from "../geo.js";
+import { addPhones } from "./enrich-places.mjs";
 
 const ENDPOINTS = [
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
@@ -59,6 +60,9 @@ if (hospitals.length < 100 || police.length < 500) {
   console.error("Suspiciously few results - not overwriting data/places.json");
   process.exit(1);
 }
+// Official switchboard numbers (NHS directory + hand-checked overrides).
+console.log("Phones:", await addPhones(hospitals));
+
 const out = {
   generated: new Date().toISOString(),
   source: "OpenStreetMap contributors (ODbL)",
