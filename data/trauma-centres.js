@@ -47,9 +47,8 @@ export const TRAUMA_CENTRES = [
   { name: "Ninewells Hospital", town: "Dundee", lat: 56.4640, lon: -3.0370, type: "both" },
   { name: "Royal Infirmary of Edinburgh", town: "Edinburgh", lat: 55.9210, lon: -3.1350, type: "both" },
   { name: "Queen Elizabeth University Hospital", town: "Glasgow", lat: 55.8620, lon: -4.3400, type: "both" },
-  // Wales
-  { name: "Morriston Hospital", town: "Swansea", lat: 51.6830, lon: -3.9320, type: "adult" },
-  { name: "Noah's Ark Children's Hospital for Wales", town: "Cardiff", lat: 51.5070, lon: -3.1900, type: "children" },
+  // Wales (South Wales MTC at UHW Cardiff since 2020; North Wales is served by Stoke)
+  { name: "University Hospital of Wales", town: "Cardiff", lat: 51.5070, lon: -3.1900, type: "both" },
   // Northern Ireland
   { name: "Royal Victoria Hospital", town: "Belfast", lat: 54.5940, lon: -5.9540, type: "both" },
 ];

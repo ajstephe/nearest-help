@@ -1,9 +1,13 @@
 import { TRAUMA_CENTRES } from "./data/trauma-centres.js";
+import { EXTRA_AE } from "./data/extra-ae.js";
 import {
   nearest,
   formatDistance,
   buildOverpassQuery,
   parseOverpass,
+  cleanResults,
+  pickAE,
+  isGeneralAE,
   directionsUrl,
   appleMapsUrl,
   looksLikePostcode,
@@ -41,7 +45,7 @@ function initMap() {
   map.setView([54.5, -3], 5);
 }
 
-async function fetchOverpass(origin, radiusM) {
+async function fetchDirect(origin, radiusM) {
   const body = "data=" + encodeURIComponent(buildOverpassQuery(origin, radiusM));
   let lastErr;
   for (const url of OVERPASS_ENDPOINTS) {
@@ -52,7 +56,7 @@ async function fetchOverpass(origin, radiusM) {
         body,
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return parseOverpass(await res.json());
+      return cleanResults(parseOverpass(await res.json()));
     } catch (e) {
       lastErr = e;
     }
@@ -60,7 +64,34 @@ async function fetchOverpass(origin, radiusM) {
   throw lastErr || new Error("Map data service unavailable");
 }
 
-async function findNearby(origin) {
+// Prefer our own server-side proxy (/api/nearby); fall back to calling
+// Overpass directly from the browser if the proxy isn't available
+// (e.g. on GitHub Pages or a plain static server).
+async function fetchOverpass(origin, radiusM) {
+  try {
+    const qs = new URLSearchParams({ lat: origin.lat, lon: origin.lon, radius: radiusM });
+    const res = await fetch(`/api/nearby?${qs}`);
+    const json = await res.json().catch(() => null);
+    if (res.ok && json?.hospitals && json?.police) return json;
+    console.warn("Proxy failed", res.status, json);
+  } catch (e) {
+    console.warn("Proxy unavailable", e);
+  }
+  return fetchDirect(origin, radiusM);
+}
+
+// UK-wide snapshot of A&Es and police stations, rebuilt weekly from
+// OpenStreetMap (see scripts/build-places.mjs). Loaded once and cached.
+let snapshotPromise;
+function loadSnapshot() {
+  snapshotPromise ??= fetch("./data/places.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => (d?.hospitals?.length && d?.police?.length ? d : null))
+    .catch(() => null);
+  return snapshotPromise;
+}
+
+async function fetchLive(origin) {
   let best = { hospitals: [], police: [] };
   for (const r of RADII_M) {
     setStatus(`Searching within ${Math.round(r / 1609)} miles…`);
@@ -68,10 +99,22 @@ async function findNearby(origin) {
     best = found;
     if (found.hospitals.length && found.police.length) break;
   }
+  return best;
+}
+
+async function findNearby(origin, { childMode }) {
+  const snap = await loadSnapshot();
+  const data = snap || (await fetchLive(origin));
+  if (snap) setDataNote(snap.generated);
   return {
-    hospitals: nearest(origin, best.hospitals, 3),
-    police: nearest(origin, best.police, 3),
+    hospitals: nearest(origin, pickAE([...data.hospitals.filter(isGeneralAE), ...EXTRA_AE], TRAUMA_CENTRES, { childMode }), 3),
+    police: nearest(origin, data.police, 3),
   };
+}
+
+function setDataNote(iso) {
+  const el = document.querySelector("#data-date");
+  if (el && iso) el.textContent = ` A&E and police list last updated ${new Date(iso).toLocaleDateString("en-GB")}.`;
 }
 
 function escapeHtml(s) {
@@ -148,7 +191,7 @@ async function run(origin, label) {
   // Show trauma centres immediately; they're bundled and need no network.
   render(origin, { trauma, hospitals: [], police: [] });
   try {
-    const { hospitals, police } = await findNearby(origin);
+    const { hospitals, police } = await findNearby(origin, { childMode: childOnly });
     render(origin, { trauma, hospitals, police });
     setStatus("");
   } catch (e) {

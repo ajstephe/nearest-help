@@ -1,0 +1,47 @@
+# Rebuilds data/places.json (UK A&Es + police stations from OpenStreetMap)
+# weekly, on demand, and whenever the build script changes.
+name: Refresh places data
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/build-places.mjs
+      - geo.js
+      - .github/workflows/refresh-places.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-places
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and build data/places.json
+        run: |
+          for attempt in 1 2 3; do
+            node scripts/build-places.mjs && exit 0
+            echo "Attempt $attempt failed; retrying in 60s"; sleep 60
+          done
+          exit 1
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/places.json && git ls-files --error-unmatch data/places.json >/dev/null 2>&1; then
+            echo "No changes"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/places.json
+          git commit -m "Refresh UK A&E and police station data"
+          git push

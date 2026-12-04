@@ -77,6 +77,7 @@ export function parseOverpass(json) {
       website: tags.website || tags["contact:website"] || null,
       address: addressOf(tags),
       openingHours: tags.opening_hours || null,
+      private: tags["operator:type"] === "private" || tags.operator_type === "private",
     };
     if (tags.amenity === "police") {
       police.push({ ...place, name: place.name || "Police station" });
@@ -98,4 +99,62 @@ export function appleMapsUrl({ lat, lon, name }) {
 // Loose UK postcode check (full postcodes only).
 export function looksLikePostcode(s) {
   return /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(s.trim());
+}
+
+// Police premises that aren't stations the public can go to.
+const NON_PUBLIC_POLICE = /data cent(re|er)|learning|training|development cent|npas|air support|helicopter|garage|workshop|stores|firearms|dog (section|unit)|mounted|marine unit|complex|control room|call cent|former|old police|forensic|laborator|crime agency|custody|no public desk/i;
+
+export const isPublicPoliceStation = (p) =>
+  !NON_PUBLIC_POLICE.test(p.name || "") && !NON_PUBLIC_POLICE.test(p.openingHours || "");
+
+// Places tagged emergency=yes that aren't general A&Es: specialist and
+// private hospitals, minor injuries units and walk-in clinics.
+const NOT_GENERAL_AE = /mental health|psychiatric|eye hospital|dental|maternity|hospice|\bMIU\b|minor injur|walk-in|urgent treatment|nuffield|spire |\bBMI\b|circle health|ramsay|\bHCA\b|private|priory|bupa|\bclinic\b|duchy hospital/i;
+export const isGeneralAE = (p) => !p.private && !NOT_GENERAL_AE.test(p.name || "");
+
+const UNNAMED = new Set(["Police station", "Hospital (A&E)"]);
+const infoScore = (p) =>
+  (UNNAMED.has(p.name) ? 0 : 4) + (p.phone ? 2 : 0) + (p.address ? 1 : 0) + (p.website ? 1 : 0);
+
+// Collapse entries within `metres` of each other (e.g. a hospital mapped as
+// both a building and an A&E entrance point), keeping the most informative.
+export function dedupeNearby(places, metres = 300) {
+  const sorted = [...places].sort((a, b) => infoScore(b) - infoScore(a));
+  const kept = [];
+  for (const p of sorted) {
+    if (!kept.some((k) => haversineKm(k, p) * 1000 < metres)) kept.push(p);
+  }
+  return kept;
+}
+
+export function cleanResults({ hospitals, police }) {
+  return {
+    hospitals: dedupeNearby(hospitals, 400).filter(isGeneralAE),
+    // Dedupe before filtering so an unnamed pin on a non-public site
+    // (e.g. a helicopter base) is absorbed by the named one, then dropped.
+    police: dedupeNearby(police, 150).filter(isPublicPoliceStation),
+  };
+}
+
+// Children's hospitals: hidden from the A&E list unless the patient is a child.
+const CHILDRENS = /child|paediatric|pediatric|sick kids|alder hey|great ormond/i;
+export const isChildrensHospital = (p) => CHILDRENS.test(p.name || "");
+
+// Every major trauma centre has an emergency department, but OpenStreetMap
+// doesn't always tag it (e.g. Royal Infirmary of Edinburgh). Add any MTC
+// that isn't already within `metres` of a listed A&E.
+// A children's hospital on the same campus doesn't count as covering an
+// adult trauma centre (e.g. Edinburgh's Little France site).
+export function withTraumaCentres(hospitals, centres, metres = 400) {
+  const extra = centres
+    .filter((c) => !hospitals.some((h) =>
+      haversineKm(h, c) * 1000 < metres && (c.type === "children" || !isChildrensHospital(h))
+    ))
+    .map(({ name, town, lat, lon }) => ({ name, lat, lon, address: town }));
+  return [...hospitals, ...extra];
+}
+
+export function pickAE(hospitals, centres, { childMode = false } = {}) {
+  const all = withTraumaCentres(hospitals, centres);
+  return childMode ? all : all.filter((h) => !isChildrensHospital(h));
 }
