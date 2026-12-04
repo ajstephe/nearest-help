@@ -145,6 +145,16 @@ a { color: var(--accent); }
 .leaflet-popup-content .pop-actions { margin-top: 8px; }
 .leaflet-popup-content .pop-actions a { font-weight: 600; }
 .pin { background: none; border: 0; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35)); }
+.you-dot { background: none; border: 0; }
+.you-dot span {
+  position: absolute; inset: 3px; border-radius: 50%; background: var(--you);
+  border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.you-dot::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  background: var(--you); opacity: 0.35; animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse { from { transform: scale(0.4); opacity: 0.5; } to { transform: scale(1.4); opacity: 0; } }
 .legend {
   position: absolute; right: 10px; top: 10px; z-index: 500; list-style: none; margin: 0;
   display: flex; gap: 12px; padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 500;

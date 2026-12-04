@@ -261,10 +261,12 @@ function render(origin, { trauma, hospitals, police }, { loading = false } = {})
       .addTo(markersLayer);
   }
 
+  // "You" is a pulsing dot rather than a pin, so it never hides a pin.
   L.marker([origin.lat, origin.lon], {
-    icon: pinIcon(PIN_COLOURS.you, "You"),
+    icon: L.divIcon({ className: "you-dot", html: "<span></span>", iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10] }),
     title: "You are here",
     zIndexOffset: 1000,
+    keyboard: false,
   })
     .bindPopup("<strong>You are here</strong>", POPUP_OPTS)
     .addTo(markersLayer);
