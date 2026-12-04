@@ -97,11 +97,14 @@ function loadSnapshot({ force = false } = {}) {
 
 async function refreshData() {
   const btn = $("#refresh-data");
+  const label = btn.querySelector(".label");
   btn.disabled = true;
-  btn.textContent = "Refreshing…";
+  btn.classList.add("spin");
+  label.textContent = "Refreshing…";
   const snap = await loadSnapshot({ force: true });
   btn.disabled = false;
-  btn.textContent = "↻ Refresh data";
+  btn.classList.remove("spin");
+  label.textContent = "Refresh";
   if (!snap) {
     setStatus("Couldn't download the latest data. You're offline, or the server is unreachable - try again shortly.", true);
     return;
@@ -142,7 +145,7 @@ const fmtDate = (iso) =>
 
 function setDataNote(iso) {
   const el = document.querySelector("#data-date");
-  if (el && iso) el.textContent = ` updated ${fmtDate(iso)}`;
+  if (el && iso) el.textContent = ` · ${fmtDate(iso)}`;
 }
 
 function escapeHtml(s) {
@@ -151,30 +154,56 @@ function escapeHtml(s) {
   );
 }
 
-function placeCard(p, { primary = false } = {}) {
-  const phone = p.phone ? `<a class="btn" href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">Call</a>` : "";
-  const site = p.website ? `<a class="btn ghost" href="${escapeHtml(p.website)}" target="_blank" rel="noopener">Website</a>` : "";
+const icon = (id) => `<svg class="ic"><use href="#i-${id}"/></svg>`;
+
+function topCard(p) {
+  const phone = p.phone
+    ? `<a class="btn btn-soft" href="tel:${escapeHtml(p.phone.replace(/\s+/g, ""))}">${icon("phone")}Call</a>`
+    : "";
+  const site = p.website
+    ? `<a class="btn btn-soft" href="${escapeHtml(p.website)}" target="_blank" rel="noopener">${icon("globe")}Website</a>`
+    : "";
   const extra = [p.town, p.address, p.typeLabel].filter(Boolean).map(escapeHtml).join(" · ");
   return `
-    <li class="place${primary ? " primary" : ""}">
-      <div class="place-head">
-        <span class="place-name">${escapeHtml(p.name)}</span>
-        <span class="place-dist">${formatDistance(p.distanceKm)}</span>
+    <li class="top">
+      <div class="top-row">
+        <span class="top-name">${escapeHtml(p.name)}</span>
+        <span class="dist">${formatDistance(p.distanceKm)}</span>
       </div>
       ${extra ? `<div class="place-meta">${extra}</div>` : ""}
-      <div class="place-actions">
-        <a class="btn" href="${directionsUrl(p)}" target="_blank" rel="noopener">Directions</a>
-        <a class="btn ghost" href="${appleMapsUrl(p)}" target="_blank" rel="noopener">Apple Maps</a>
+      <div class="actions">
+        <a class="btn btn-go" href="${directionsUrl(p)}" target="_blank" rel="noopener">${icon("nav")}Directions</a>
+        <a class="btn btn-soft" href="${appleMapsUrl(p)}" target="_blank" rel="noopener">${icon("map")}Apple Maps</a>
         ${phone}${site}
       </div>
     </li>`;
 }
 
-function section(id, title, icon, items, emptyMsg) {
-  const body = items.length
-    ? `<ol class="places">${items.map((p, i) => placeCard(p, { primary: i === 0 })).join("")}</ol>`
-    : `<p class="empty">${emptyMsg}</p>`;
-  return `<section class="card" id="${id}"><h2><span aria-hidden="true">${icon}</span> ${title}</h2>${body}</section>`;
+const altRow = (p) => `
+  <a class="alt" href="${directionsUrl(p)}" target="_blank" rel="noopener">
+    <span class="alt-name">${escapeHtml(p.name)}</span>
+    <span class="alt-dist">${formatDistance(p.distanceKm)}</span>${icon("chevron")}
+  </a>`;
+
+const SKELETON = `<div class="skel l1"></div><div class="skel l2"></div><div class="skel l3"></div>`;
+
+function section(kind, title, sub, ic, items, { loading = false, emptyMsg }) {
+  let body;
+  if (items.length) {
+    const [top, ...alts] = items;
+    body = `<ol class="places">${topCard(top)}</ol>` +
+      (alts.length ? `<div class="alts"><div class="alts-title">Also nearby</div>${alts.map(altRow).join("")}</div>` : "");
+  } else {
+    body = loading ? SKELETON : `<p class="empty">${emptyMsg}</p>`;
+  }
+  return `
+    <section class="card result" data-kind="${kind}" aria-busy="${loading}">
+      <header class="result-head">
+        <span class="tile">${icon(ic)}</span>
+        <div><h2>${title}</h2><p>${sub}</p></div>
+      </header>
+      ${body}
+    </section>`;
 }
 
 const TYPE_LABEL = { adult: "Adults", children: "Children", both: "Adults & children" };
@@ -182,7 +211,7 @@ const TYPE_LABEL = { adult: "Adults", children: "Children", both: "Adults & chil
 // Keep popups clear of the zoom buttons in the top-left corner.
 const POPUP_OPTS = { autoPanPaddingTopLeft: [60, 20], autoPanPaddingBottomRight: [20, 20] };
 
-const PIN_COLOURS = { hospital: "#dc2626", police: "#1d4ed8", you: "#16a34a" };
+const PIN_COLOURS = { hospital: "#e11d48", police: "#2563eb", you: "#10b981" };
 
 // Teardrop map pin as an inline SVG, with a short label inside the head.
 function pinIcon(colour, label) {
@@ -196,11 +225,14 @@ function pinIcon(colour, label) {
   return L.divIcon({ className: "pin", html: svg, iconSize: [34, 46], iconAnchor: [17, 45], popupAnchor: [0, -40] });
 }
 
-function render(origin, { trauma, hospitals, police }) {
+function render(origin, { trauma, hospitals, police }, { loading = false } = {}) {
   resultsEl.innerHTML =
-    section("trauma", "Major trauma centre", "🏥", trauma, "No major trauma centre found.") +
-    section("ae", "A&amp;E department", "🚑", hospitals, "No A&amp;E found nearby in map data.") +
-    section("police", "Police station", "🚓", police, "No police station found nearby in map data.");
+    section("trauma", "Major trauma centre", "Specialist care for serious injuries", "cross", trauma,
+      { emptyMsg: "No major trauma centre found." }) +
+    section("ae", "A&amp;E department", "Accident &amp; emergency", "pulse", hospitals,
+      { loading, emptyMsg: "No A&amp;E found nearby in map data." }) +
+    section("police", "Police station", "Open to the public", "shield", police,
+      { loading, emptyMsg: "No police station found nearby in map data." });
   resultsEl.hidden = false;
 
   initMap();
@@ -254,13 +286,14 @@ async function run(origin, label) {
   const trauma = nearest(origin, centres, 2);
 
   // Show trauma centres immediately; they're bundled and need no network.
-  render(origin, { trauma, hospitals: [], police: [] });
+  render(origin, { trauma, hospitals: [], police: [] }, { loading: true });
   try {
     const { hospitals, police } = await findNearby(origin, { childMode: childOnly });
     render(origin, { trauma, hospitals, police });
     setStatus("");
   } catch (e) {
     console.error(e);
+    render(origin, { trauma, hospitals: [], police: [] });
     setStatus("Couldn't load A&E and police data right now. Check your connection and try again.", true);
   }
 }
@@ -308,7 +341,7 @@ async function usePostcode(e) {
 }
 
 $("#refresh-data").addEventListener("click", refreshData);
-loadSnapshot().then((d) => (d ? setDataNote(d.generated) : ($("#data-date").textContent = " not downloaded yet")));
+loadSnapshot().then((d) => (d ? setDataNote(d.generated) : ($("#data-date").textContent = " · not downloaded")));
 $("#locate").addEventListener("click", useMyLocation);
 $("#postcode-form").addEventListener("submit", usePostcode);
 $("#child-mode").addEventListener("change", () => {
