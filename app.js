@@ -41,7 +41,7 @@ function initMap() {
   map.setView([54.5, -3], 5);
 }
 
-async function fetchOverpass(origin, radiusM) {
+async function fetchDirect(origin, radiusM) {
   const body = "data=" + encodeURIComponent(buildOverpassQuery(origin, radiusM));
   let lastErr;
   for (const url of OVERPASS_ENDPOINTS) {
@@ -58,6 +58,22 @@ async function fetchOverpass(origin, radiusM) {
     }
   }
   throw lastErr || new Error("Map data service unavailable");
+}
+
+// Prefer our own server-side proxy (/api/nearby); fall back to calling
+// Overpass directly from the browser if the proxy isn't available
+// (e.g. on GitHub Pages or a plain static server).
+async function fetchOverpass(origin, radiusM) {
+  try {
+    const qs = new URLSearchParams({ lat: origin.lat, lon: origin.lon, radius: radiusM });
+    const res = await fetch(`/api/nearby?${qs}`);
+    const json = await res.json().catch(() => null);
+    if (res.ok && json?.hospitals && json?.police) return json;
+    console.warn("Proxy failed", res.status, json);
+  } catch (e) {
+    console.warn("Proxy unavailable", e);
+  }
+  return fetchDirect(origin, radiusM);
 }
 
 async function findNearby(origin) {
